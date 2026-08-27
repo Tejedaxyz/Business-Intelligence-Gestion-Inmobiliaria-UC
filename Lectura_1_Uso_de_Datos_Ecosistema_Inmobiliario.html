@@ -1,0 +1,290 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>El dato como ladrillo: cómo la información redefine el mercado inmobiliario</title>
+<style>
+:root{
+  --ink:#1a1a1a; --paper:#FDFCF6; --red:#C0392B; --navy:#10151C;
+  --gray:#6b6b6b; --line:#dcd7c9; --boxbg:#F4F1E7;
+}
+*{box-sizing:border-box;}
+html,body{margin:0;padding:0;background:var(--paper);color:var(--ink);
+  font-family:Georgia,'Times New Roman',serif; font-size:17px; line-height:1.65;}
+.wrap{max-width:760px;margin:0 auto;padding:0 28px 80px;}
+.hero{background:var(--navy);color:#fff;padding:52px 28px 40px;margin-bottom:8px;}
+.hero-inner{max-width:760px;margin:0 auto;}
+.kicker{font-family:Arial,Helvetica,sans-serif;text-transform:uppercase;
+  letter-spacing:2.5px;color:#E8B84B;font-size:13px;font-weight:700;margin:0 0 14px;}
+.hero h1{font-size:38px;line-height:1.15;margin:0 0 16px;font-weight:700;}
+.deck{font-size:19px;font-style:italic;color:#cfd3d8;margin:0 0 22px;line-height:1.5;}
+.meta{font-family:Arial,Helvetica,sans-serif;font-size:12.5px;color:#9aa0a6;
+  border-top:1px solid #333c47;padding-top:14px;display:flex;flex-wrap:wrap;gap:18px;}
+.meta b{color:#e6e6e6;}
+.stats-bar{display:flex;gap:0;border-bottom:3px solid var(--red);margin-bottom:36px;flex-wrap:wrap;}
+.stat{flex:1;min-width:150px;padding:16px 18px;border-right:1px solid var(--line);}
+.stat:last-child{border-right:none;}
+.stat .num{font-family:Arial,Helvetica,sans-serif;font-weight:800;font-size:26px;color:var(--red);display:block;}
+.stat .lbl{font-family:Arial,Helvetica,sans-serif;font-size:11.5px;color:var(--gray);text-transform:uppercase;letter-spacing:.5px;}
+article h2{font-size:26px;margin:44px 0 14px;border-bottom:2px solid var(--ink);padding-bottom:8px;}
+article h3{font-size:20px;margin:30px 0 10px;color:var(--red);}
+article p{margin:0 0 18px;text-align:justify;}
+article p:first-of-type:first-letter{
+  float:left;font-size:64px;line-height:52px;padding:6px 10px 0 0;font-weight:700;color:var(--red);}
+blockquote{border-left:4px solid var(--red);margin:28px 0;padding:6px 0 6px 22px;
+  font-size:22px;font-style:italic;color:#2b2b2b;}
+blockquote cite{display:block;font-family:Arial,Helvetica,sans-serif;font-size:13px;
+  font-style:normal;color:var(--gray);margin-top:8px;}
+.box{background:var(--boxbg);border-left:4px solid var(--red);padding:20px 24px;margin:30px 0;border-radius:2px;}
+.box h4{font-family:Arial,Helvetica,sans-serif;text-transform:uppercase;letter-spacing:1px;
+  font-size:13px;color:var(--red);margin:0 0 10px;font-weight:700;}
+.box p{margin:0 0 10px;font-size:15.5px;}
+.box ul{margin:0;padding-left:20px;}
+.box li{margin-bottom:6px;font-size:15px;}
+table{width:100%;border-collapse:collapse;margin:24px 0;font-family:Arial,Helvetica,sans-serif;font-size:14px;}
+th{background:var(--navy);color:#fff;text-align:left;padding:9px 10px;font-size:12.5px;text-transform:uppercase;letter-spacing:.4px;}
+td{padding:9px 10px;border-bottom:1px solid var(--line);vertical-align:top;}
+tr:nth-child(even) td{background:#F7F5EC;}
+.chart-wrap{margin:30px 0;padding:18px 20px 10px;background:#fff;border:1px solid var(--line);}
+.chart-title{font-family:Arial,Helvetica,sans-serif;font-weight:700;font-size:14px;margin-bottom:4px;}
+.chart-src{font-family:Arial,Helvetica,sans-serif;font-size:11px;color:var(--gray);margin-top:6px;}
+.glossary dt{font-weight:700;font-family:Arial,Helvetica,sans-serif;color:var(--navy);margin-top:10px;}
+.glossary dd{margin:2px 0 0;font-size:15px;color:#333;}
+.resources a{color:var(--navy);}
+hr.sep{border:none;border-top:1px solid var(--line);margin:48px 0;}
+.quiz{background:#fff;border:1px solid var(--line);border-radius:4px;padding:28px 26px;margin:20px 0;}
+.quiz h2{border-bottom:2px solid var(--red);}
+.quiz-q{margin-bottom:26px;padding-bottom:18px;border-bottom:1px dashed var(--line);}
+.quiz-q:last-of-type{border-bottom:none;}
+.q-text{font-family:Arial,Helvetica,sans-serif;font-weight:700;font-size:15.5px;margin-bottom:10px;}
+.q-options label{display:block;font-family:Arial,Helvetica,sans-serif;font-size:14.5px;
+  padding:7px 10px;border:1px solid var(--line);border-radius:3px;margin-bottom:6px;cursor:pointer;background:#fafaf6;}
+.q-options label:hover{background:#f0ede0;}
+.q-options input{margin-right:8px;}
+.q-options label.correct{background:#e6f4ea;border-color:#2e7d32;}
+.q-options label.incorrect{background:#fbe9e7;border-color:#c62828;}
+details.q-answer{margin-top:10px;font-family:Arial,Helvetica,sans-serif;font-size:14px;
+  background:var(--boxbg);border-radius:3px;padding:10px 14px;}
+details.q-answer summary{cursor:pointer;font-weight:700;color:var(--red);}
+details.q-answer p{margin:8px 0 0;font-size:14px;}
+.discussion{font-family:Arial,Helvetica,sans-serif;}
+.discussion ol{padding-left:22px;}
+.discussion li{margin-bottom:12px;font-size:15.5px;}
+.footer-credit{font-family:Arial,Helvetica,sans-serif;font-size:12px;color:var(--gray);
+  text-align:center;margin-top:50px;padding-top:20px;border-top:1px solid var(--line);}
+@media print{
+  body{font-size:12.5pt;}
+  .hero{background:var(--navy)!important;-webkit-print-color-adjust:exact;print-color-adjust:exact;}
+  th{background:var(--navy)!important;-webkit-print-color-adjust:exact;print-color-adjust:exact;}
+  .stat .num{color:var(--red)!important;-webkit-print-color-adjust:exact;print-color-adjust:exact;}
+  .box{-webkit-print-color-adjust:exact;print-color-adjust:exact;}
+}
+</style>
+</head>
+<body>
+<div class="hero"><div class="hero-inner">
+  <p class="kicker">ANALÍTICA INMOBILIARIA · UNIDAD 1</p>
+  <h1>El dato como ladrillo: cómo la información redefine el mercado inmobiliario</h1>
+  <p class="deck">En Lima, en São Paulo y en Ciudad de México, el activo más disputado ya no es solo el metro cuadrado: es el registro que lo describe. Un recorrido por el ecosistema de datos que sostiene —y todavía cojea— al mercado inmobiliario latinoamericano.</p>
+  <div class="meta"><span><b>Lectura complementaria 1 de 3</b></span>
+<span>Business Intelligence para la Gestión Inmobiliaria</span>
+<span>Tiempo de lectura: 27–30 min</span>
+<span>Caso de estudio + autoevaluación incluidos</span></div>
+</div></div>
+<div class="wrap">
+  <div class="stats-bar"><div class="stat"><span class="num">5%</span><span class="lbl">de los ingresos globales de PropTech se originan hoy en América Latina</span></div><div class="stat"><span class="num">10.5%</span><span class="lbl">CAGR proyectado del mercado PropTech latinoamericano, 2026–2033</span></div><div class="stat"><span class="num">1998</span><span class="lbl">año en que el Banco Central de Reserva del Perú inició su seguimiento del mercado de vivienda</span></div></div>
+  <article>
+  
+<p>Corría 2015 y un corredor inmobiliario en San Isidro cerraba una venta con lo que tenía a mano: una libreta de precios de la cuadra, el boca a boca de la inmobiliaria vecina y una intuición entrenada por años de caminar la zona. Una década después, ese mismo corredor —o su versión más joven, probablemente formada en analítica— abre un tablero que cruza el índice de precios del Banco Central de Reserva del Perú (BCRP), los listados activos de tres portales, el catastro municipal y un modelo de regresión hedónica entrenado con miles de transacciones. El activo no cambió: sigue siendo un departamento de tres dormitorios en un sexto piso. Lo que cambió es la infraestructura invisible que decide cuánto vale, a quién se le ofrece primero y qué tan rápido se vende.</p>
+
+<p>Esa infraestructura —el ecosistema de datos inmobiliarios— es el objeto de esta lectura. No es una novedad tecnológica aislada; es una transformación estructural que reorganiza quién tiene poder de negociación en el mercado: el que mide mejor, decide mejor.</p>
+
+<h2>De la intuición al índice</h2>
+<p>El caso peruano ofrece una lección poco conocida sobre cómo se construye infraestructura de datos en un mercado con información oficial escasa. Desde 1998, el BCRP viene construyendo indicadores de precios de venta y alquiler de departamentos para Lima Metropolitana, publicados en sus <em>Notas de Estudios</em> periódicas. El detalle metodológico es revelador: los datos provienen de un portal inmobiliario privado, Urbania, cuyos precios listados (ofertados, no necesariamente transaccionales) el Banco recolecta distrito por distrito —Barranco, La Molina, Miraflores, San Borja, San Isidro y Surco conforman el "sector de ingresos altos"; Jesús María, Lince, Magdalena, Pueblo Libre, San Miguel y Surquillo, el de "ingresos medios"— para luego calcular medianas y ratios de rentabilidad por zona.</p>
+
+<p>Es, en esencia, un banco central construyendo un índice oficial de precios de vivienda a partir del <em>scraping</em> de un portal privado. La solución es pragmática y elegante: ante la ausencia de un registro transaccional centralizado y de acceso público, el BCRP convirtió el ecosistema PropTech en su fuente primaria de información de mercado. Es, también, un recordatorio incómodo: en mercados emergentes, buena parte de la "estadística oficial" inmobiliaria descansa sobre datos que una empresa privada decidió publicar.</p>
+
+<div class="box">
+<h4>Caso de estudio — El índice que nació de un portal</h4>
+<p>La Nota de Estudios N.º 16 del BCRP (marzo de 2026) ilustra el método: el ratio precio de venta/alquiler agregado para Lima Metropolitana se estima "tomando el promedio simple de los ratios de cada distrito", calculados a partir de las medianas de precios listados en Urbania. El reporte es explícito sobre la limitación: son precios <em>ofertados</em>, no necesariamente los precios a los que se ejecutan las transacciones.</p>
+<p>La lección para un analista de BI inmobiliario: todo indicador de mercado —por oficial que parezca— arrastra los sesgos de su fuente primaria. Antes de usar un dato "del Banco Central", vale la pena preguntar de dónde salió originalmente.</p>
+</div>
+
+<h2>Un mercado fragmentado, un dato disperso</h2>
+<p>El desafío peruano no es exclusivo: es el patrón regional. A diferencia de Estados Unidos, donde el Multiple Listing Service (MLS) centraliza transacciones desde hace décadas, y de mercados europeos con catastros digitales unificados, América Latina opera con un ecosistema de datos deliberadamente fragmentado entre registros públicos incompletos, catastros municipales desactualizados y portales privados que compiten entre sí sin compartir información.</p>
+
+<p>En el Perú, esa fragmentación tiene nombres propios. La Superintendencia Nacional de los Registros Públicos (SUNARP) certifica la propiedad legal, pero su información no está diseñada para análisis de mercado masivo. El Organismo de Formalización de la Propiedad Informal (COFOPRI) atiende un problema estructural del país: una porción significativa del parque habitacional se originó mediante autoconstrucción informal, fuera de cualquier circuito de datos estructurado desde su origen. El Instituto Nacional de Estadística e Informática (INEI) aporta series demográficas y de vivienda mediante censos y encuestas, con la periodicidad —y el rezago— propios de la estadística pública. Y el Fondo MIVIVIENDA y el Ministerio de Vivienda, Construcción y Saneamiento (MVCS) generan datos operativos sobre créditos y programas como Techo Propio, útiles pero acotados a su población objetivo.</p>
+
+<table>
+<tr><th>Fuente</th><th>Qué aporta</th><th>Periodicidad</th><th>Limitación principal</th></tr>
+<tr><td>BCRP (Índice de Precios de Departamentos)</td><td>Precios de venta y alquiler por distrito, Lima Metropolitana</td><td>Trimestral</td><td>Basado en precios listados, no transaccionales; cobertura limitada a 12 distritos</td></tr>
+<tr><td>INEI</td><td>Censos, encuestas de hogares, estadísticas de construcción</td><td>Anual / censal</td><td>Rezago de publicación; granularidad geográfica limitada</td></tr>
+<tr><td>SUNARP</td><td>Registro legal de la propiedad</td><td>Continua (transaccional)</td><td>No diseñada para explotación analítica masiva</td></tr>
+<tr><td>COFOPRI</td><td>Formalización de propiedad informal</td><td>Continua</td><td>Cobertura parcial del parque habitacional informal</td></tr>
+<tr><td>CAPECO</td><td>Informe Económico de la Construcción, oferta de vivienda nueva</td><td>Anual</td><td>Enfoque en oferta formal de Lima y ciudades principales</td></tr>
+<tr><td>Portales (Urbania, Properati, Adondevivir)</td><td>Listados de oferta en tiempo real, precios, características</td><td>Continua</td><td>Sesgo hacia segmentos formales y de mayor ingreso; sin verificación de cierre de transacción</td></tr>
+</table>
+
+<p>El resultado es un mercado donde ningún actor —ni el Estado, ni los bancos, ni las propias inmobiliarias— tiene una fotografía completa. Cada uno opera con un subconjunto de la realidad, y la calidad de sus decisiones depende de cuán consciente sea de ese sesgo.</p>
+
+<blockquote>"No existe un dato neutral en un mercado fragmentado: cada fuente mide el mercado que puede ver, no el mercado que existe."<cite>— Principio operativo de todo analista de BI inmobiliario en economías emergentes</cite></blockquote>
+
+<h2>El ecosistema PropTech como generador de datos</h2>
+<p>Si el Estado no centraliza el dato, el mercado lo hace por su cuenta —de forma imperfecta pero creciente. El PropTech latinoamericano, que según estimaciones sectoriales representa apenas alrededor del 5% de los ingresos globales del segmento, cumple hoy una función que trasciende la intermediación comercial: es la infraestructura de captura de datos que utilizan bancos centrales, tasadores y fondos de inversión ante la ausencia de alternativas públicas.</p>
+
+<div class="chart-wrap">
+<div class="chart-title">Participación regional en los ingresos globales de PropTech, 2026 (%)</div>
+<svg viewBox="0 0 640 260" xmlns="http://www.w3.org/2000/svg" style="width:100%;height:auto;">
+  <g font-family="Arial,Helvetica,sans-serif" font-size="12">
+    <!-- bars -->
+    <rect x="60" y="30" width="60" height="180" fill="#10151C"/>
+    <rect x="150" y="65" width="60" height="145" fill="#10151C"/>
+    <rect x="240" y="100" width="60" height="110" fill="#10151C"/>
+    <rect x="330" y="188" width="60" height="22" fill="#C0392B"/>
+    <rect x="420" y="188" width="60" height="22" fill="#8a8a8a"/>
+    <text x="90" y="24" text-anchor="middle" font-weight="700">35%</text>
+    <text x="180" y="59" text-anchor="middle" font-weight="700">30%</text>
+    <text x="270" y="94" text-anchor="middle" font-weight="700">25%</text>
+    <text x="360" y="182" text-anchor="middle" font-weight="700" fill="#C0392B">5%</text>
+    <text x="450" y="182" text-anchor="middle" font-weight="700">5%</text>
+    <text x="90" y="228" text-anchor="middle">Asia-Pacífico</text>
+    <text x="180" y="228" text-anchor="middle">Norteamérica</text>
+    <text x="270" y="228" text-anchor="middle">Europa</text>
+    <text x="360" y="228" text-anchor="middle" fill="#C0392B" font-weight="700">América Latina</text>
+    <text x="450" y="228" text-anchor="middle">Resto</text>
+    <line x1="50" y1="210" x2="600" y2="210" stroke="#333" stroke-width="1"/>
+  </g>
+</svg>
+<div class="chart-src">Fuente: elaboración propia con estimaciones de New Market Pitch e IMARC Group, 2026.</div>
+</div>
+
+<p>Dentro de ese 5%, el mercado peruano ocupa un lugar todavía modesto frente a Brasil o México, que concentran la mayor parte de la inversión regional en tecnología inmobiliaria. Pero el patrón funcional es el mismo en toda la región: portales como Urbania, Properati y Adondevivir no solo listan propiedades, generan —como subproducto de su operación comercial— la base de datos de precios más granular y actualizada que existe sobre el mercado formal.</p>
+
+<p>Esto tiene una implicación estratégica directa para cualquier organización inmobiliaria: los datos más valiosos del mercado no siempre están en manos de quien los necesita. Aprender a acceder a ellos —mediante convenios, APIs, scraping ético y acuerdos de intercambio— es ya una competencia central del analista de BI inmobiliario, tanto como saber interpretarlos.</p>
+
+<h2>Gobernanza y calidad: el eslabón débil</h2>
+<p>Tener más datos no equivale a tener mejores decisiones. La calidad del dato —su completitud, consistencia, exactitud y oportunidad— determina si un tablero ejecutivo informa o desinforma. En el contexto peruano, esto se cruza con un marco normativo específico: la Ley N.º 29733 de Protección de Datos Personales y su reglamento establecen las condiciones bajo las cuales una organización puede recolectar, almacenar y explotar información de clientes e inversionistas, un aspecto que cualquier arquitectura de datos inmobiliaria debe incorporar desde el diseño, no como un parche posterior.</p>
+
+<p>La gobernanza de datos —quién es dueño de cada fuente, quién garantiza su calidad, quién audita su uso— deja de ser un tema exclusivamente técnico y se convierte en un tema de riesgo reputacional y legal. Una desarrolladora que cruza datos de clientes de su CRM con listados de portales sin un marco de gobernanza claro no solo arriesga la calidad de su analítica: arriesga su cumplimiento normativo.</p>
+
+<h2>Qué viene: APIs abiertas y datos en tiempo real</h2>
+<p>La próxima frontera es la interoperabilidad. Cada vez más bancos centrales, institutos de estadística y plataformas privadas exponen sus series mediante interfaces de programación de aplicaciones (APIs) que permiten consultar datos en tiempo real, sin depender de reportes PDF trimestrales. El BCRP publica sus series estadísticas en formato consultable; el INEI ofrece bases de microdatos a través de su sistema de difusión; y el ecosistema PropTech —a medida que madura— tiende a abrir capas de datos agregados (sin información personal) para desarrolladores externos, como ocurre ya en mercados más maduros con plataformas como Zillow en Estados Unidos.</p>
+
+<p>Para una organización inmobiliaria peruana, esto abre una oportunidad concreta: en lugar de descargar manualmente un PDF trimestral del BCRP y transcribir cifras a una hoja de cálculo, es posible construir flujos automatizados que consulten estas fuentes de forma programática y alimenten directamente un data warehouse o un dashboard actualizado. Es exactamente el tipo de arquitectura de datos que esta unidad busca que el estudiante sea capaz de diseñar.</p>
+
+<div class="box">
+<h4>Términos clave</h4>
+<dl class="glossary">
+<dt>Índice hedónico</dt><dd>Modelo estadístico que descompone el precio de una vivienda en el valor de sus atributos individuales (ubicación, tamaño, antigüedad) para aislar la evolución "pura" del precio.</dd>
+<dt>Scraping</dt><dd>Extracción automatizada de datos publicados en sitios web, utilizada quí para construir bases de precios de mercado a partir de portales inmobiliarios.</dd>
+<dt>API (Application Programming Interface)</dt><dd>Interfaz que permite a un sistema consultar datos de otro de forma automatizada y estructurada, sin intervención manual.</dd>
+<dt>Catastro</dt><dd>Registro administrativo que identifica, describe y valora los predios de un territorio; en el Perú, su actualización es responsabilidad municipal.</dd>
+<dt>Dato transaccional vs. dato listado</dt><dd>El primero refleja el precio efectivamente pagado en una operación cerrada; el segundo, el precio al que un vendedor ofrece su propiedad, que puede diferir sustancialmente del primero.</dd>
+</dl>
+</div>
+
+  </article>
+  <hr class="sep">
+  
+<div class="box resources">
+<h4>Para profundizar — fuentes, datos y APIs</h4>
+<ul>
+<li><a href="https://www.bcrp.gob.pe/estadisticas/indicador-de-precios-de-venta-de-departamentos.html">BCRP — Indicador de Precios de Venta y Alquiler de Departamentos</a> (series históricas por distrito, Lima Metropolitana)</li>
+<li><a href="https://www.inei.gob.pe/">INEI — Instituto Nacional de Estadística e Informática</a> (censos, encuestas de hogares, sistema de microdatos REDATAM)</li>
+<li><a href="https://www.gob.pe/sunarp">SUNARP — Superintendencia Nacional de los Registros Públicos</a></li>
+<li><a href="https://www.gob.pe/cofopri">COFOPRI — Organismo de Formalización de la Propiedad Informal</a></li>
+<li><a href="https://www.capeco.org/">CAPECO — Cámara Peruana de la Construcción</a> (Informe Económico de la Construcción)</li>
+<li>Portales de datos de mercado: Urbania, Properati, Adondevivir (fuentes primarias de precios listados)</li>
+<li>IMARC Group y New Market Pitch — reportes de mercado PropTech global y LatAm, 2026</li>
+</ul>
+</div>
+
+  <hr class="sep">
+  <div class="quiz">
+  <h2>Autoevaluación de comprensión</h2><div class="quiz-q">
+  <p class="q-text">1. ¿De qué fuente primaria obtiene el BCRP los datos para su Indicador de Precios de Venta y Alquiler de Departamentos?</p>
+  <div class="q-options"><label><input type="radio" name="q1" data-correct="0"> Del catastro municipal de Lima</label>
+<label><input type="radio" name="q1" data-correct="1"> De un portal inmobiliario privado (Urbania)</label>
+<label><input type="radio" name="q1" data-correct="0"> De la SUNARP</label>
+<label><input type="radio" name="q1" data-correct="0"> De encuestas propias del BCRP a compradores</label>
+</div>
+  <details class="q-answer" open>
+    <summary>Ver respuesta y explicación</summary>
+    <p><strong>Respuesta correcta: b) De un portal inmobiliario privado (Urbania).</strong> El BCRP recolecta precios listados publicados en el portal Urbania y calcula medianas y ratios por distrito, aclarando que se trata de precios ofertados, no necesariamente transaccionales.</p>
+  </details>
+</div><div class="quiz-q">
+  <p class="q-text">2. ¿Cuál es la diferencia central entre un dato 'transaccional' y un dato 'listado' en el mercado inmobiliario?</p>
+  <div class="q-options"><label><input type="radio" name="q2" data-correct="0"> No hay diferencia relevante</label>
+<label><input type="radio" name="q2" data-correct="1"> El transaccional refleja el precio efectivamente pagado; el listado, el precio ofertado</label>
+<label><input type="radio" name="q2" data-correct="0"> El listado siempre es más preciso</label>
+<label><input type="radio" name="q2" data-correct="0"> El transaccional solo existe en mercados informales</label>
+</div>
+  <details class="q-answer" open>
+    <summary>Ver respuesta y explicación</summary>
+    <p><strong>Respuesta correcta: b) El transaccional refleja el precio efectivamente pagado; el listado, el precio ofertado.</strong> El precio listado es la aspiración del vendedor; el transaccional es el resultado real de la negociación, y ambos pueden diferir de forma significativa.</p>
+  </details>
+</div><div class="quiz-q">
+  <p class="q-text">3. Según la lectura, ¿qué porcentaje aproximado de los ingresos globales de PropTech se origina en América Latina?</p>
+  <div class="q-options"><label><input type="radio" name="q3" data-correct="1"> Alrededor del 5%</label>
+<label><input type="radio" name="q3" data-correct="0"> Alrededor del 25%</label>
+<label><input type="radio" name="q3" data-correct="0"> Alrededor del 50%</label>
+<label><input type="radio" name="q3" data-correct="0"> Alrededor del 80%</label>
+</div>
+  <details class="q-answer" open>
+    <summary>Ver respuesta y explicación</summary>
+    <p><strong>Respuesta correcta: a) Alrededor del 5%.</strong> Las estimaciones sectoriales citadas sitúan a América Latina en torno al 5% de los ingresos globales de PropTech, con un crecimiento proyectado (CAGR) de 10.5% entre 2026 y 2033.</p>
+  </details>
+</div><div class="quiz-q">
+  <p class="q-text">4. ¿Qué instituciones conforman, según la lectura, el ecosistema fragmentado de datos inmobiliarios en el Perú?</p>
+  <div class="q-options"><label><input type="radio" name="q4" data-correct="0"> Solo el BCRP y el INEI</label>
+<label><input type="radio" name="q4" data-correct="1"> BCRP, INEI, SUNARP, COFOPRI, CAPECO y los portales inmobiliarios</label>
+<label><input type="radio" name="q4" data-correct="0"> Únicamente los portales privados</label>
+<label><input type="radio" name="q4" data-correct="0"> Solo el Fondo MIVIVIENDA</label>
+</div>
+  <details class="q-answer" open>
+    <summary>Ver respuesta y explicación</summary>
+    <p><strong>Respuesta correcta: b) BCRP, INEI, SUNARP, COFOPRI, CAPECO y los portales inmobiliarios.</strong> La lectura describe un ecosistema disperso entre entidades públicas (BCRP, INEI, SUNARP, COFOPRI, MVCS) y privadas (portales, CAPECO), cada una con cobertura parcial del mercado.</p>
+  </details>
+</div><div class="quiz-q">
+  <p class="q-text">5. ¿Por qué la gobernanza de datos se vuelve un tema de riesgo legal y no solo técnico en el contexto peruano?</p>
+  <div class="q-options"><label><input type="radio" name="q5" data-correct="0"> Porque no existe legislación al respecto</label>
+<label><input type="radio" name="q5" data-correct="1"> Porque la Ley N.º 29733 de Protección de Datos Personales regula la recolección y uso de información de clientes e inversionistas</label>
+<label><input type="radio" name="q5" data-correct="0"> Porque solo aplica a empresas extranjeras</label>
+<label><input type="radio" name="q5" data-correct="0"> Porque el gobierno prohíbe el uso de CRM</label>
+</div>
+  <details class="q-answer" open>
+    <summary>Ver respuesta y explicación</summary>
+    <p><strong>Respuesta correcta: b) Porque la Ley N.º 29733 de Protección de Datos Personales regula la recolección y uso de información de clientes e inversionistas.</strong> La Ley N.º 29733 y su reglamento establecen condiciones específicas para el tratamiento de datos personales, lo que convierte a la gobernanza de datos en un tema de cumplimiento normativo, no solo de calidad analítica.</p>
+  </details>
+</div>
+  </div>
+  <div class="box discussion">
+  <h4>Guía de discusión (sesión síncrona)</h4>
+  <ol>
+<li>En su organización (o en una que conozca), ¿qué fuentes de datos inmobiliarios se utilizan hoy? ¿Cuáles de las limitaciones descritas en la Tabla 1 son más relevantes para ese caso?</li>
+<li>El BCRP construye un índice "oficial" a partir de datos de un portal privado. ¿Qué riesgos y qué ventajas tiene este modelo frente a la alternativa de no tener ningún índice de precios de vivienda?</li>
+<li>¿Qué acuerdo de intercambio de datos (con un portal, un banco o una municipalidad) podría diseñar su organización para reducir la fragmentación descrita en esta lectura?</li>
+<li>Piense en un caso de autoconstrucción informal en su ciudad. ¿Cómo cambiaría el análisis de mercado si ese segmento estuviera plenamente representado en los datos disponibles?</li>
+</ol>
+  </div>
+  <p class="footer-credit">Maestría en Inversiones y Finanzas Inmobiliarias · Escuela de Posgrado, Universidad Continental<br>
+  Business Intelligence para la Gestión Inmobiliaria — Dr. Leonardo Gonzales Tejeda</p>
+</div>
+<script>
+document.querySelectorAll('.quiz-q').forEach(function(q){
+  var opts = q.querySelectorAll('.q-options input');
+  opts.forEach(function(o){
+    o.addEventListener('change', function(){
+      q.querySelectorAll('.q-options label').forEach(function(l){l.classList.remove('correct','incorrect');});
+      opts.forEach(function(oo){
+        var lbl = oo.closest('label');
+        if(oo.checked){
+          lbl.classList.add(oo.dataset.correct === '1' ? 'correct' : 'incorrect');
+        }
+      });
+    });
+  });
+});
+</script>
+</body>
+</html>

@@ -1,0 +1,293 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>El tablero y la brújula: por qué su empresa inmobiliaria necesita KPIs y OKRs, no uno u otro</title>
+<style>
+:root{
+  --ink:#1a1a1a; --paper:#FDFCF6; --red:#C0392B; --navy:#10151C;
+  --gray:#6b6b6b; --line:#dcd7c9; --boxbg:#F4F1E7;
+}
+*{box-sizing:border-box;}
+html,body{margin:0;padding:0;background:var(--paper);color:var(--ink);
+  font-family:Georgia,'Times New Roman',serif; font-size:17px; line-height:1.65;}
+.wrap{max-width:760px;margin:0 auto;padding:0 28px 80px;}
+.hero{background:var(--navy);color:#fff;padding:52px 28px 40px;margin-bottom:8px;}
+.hero-inner{max-width:760px;margin:0 auto;}
+.kicker{font-family:Arial,Helvetica,sans-serif;text-transform:uppercase;
+  letter-spacing:2.5px;color:#E8B84B;font-size:13px;font-weight:700;margin:0 0 14px;}
+.hero h1{font-size:38px;line-height:1.15;margin:0 0 16px;font-weight:700;}
+.deck{font-size:19px;font-style:italic;color:#cfd3d8;margin:0 0 22px;line-height:1.5;}
+.meta{font-family:Arial,Helvetica,sans-serif;font-size:12.5px;color:#9aa0a6;
+  border-top:1px solid #333c47;padding-top:14px;display:flex;flex-wrap:wrap;gap:18px;}
+.meta b{color:#e6e6e6;}
+.stats-bar{display:flex;gap:0;border-bottom:3px solid var(--red);margin-bottom:36px;flex-wrap:wrap;}
+.stat{flex:1;min-width:150px;padding:16px 18px;border-right:1px solid var(--line);}
+.stat:last-child{border-right:none;}
+.stat .num{font-family:Arial,Helvetica,sans-serif;font-weight:800;font-size:26px;color:var(--red);display:block;}
+.stat .lbl{font-family:Arial,Helvetica,sans-serif;font-size:11.5px;color:var(--gray);text-transform:uppercase;letter-spacing:.5px;}
+article h2{font-size:26px;margin:44px 0 14px;border-bottom:2px solid var(--ink);padding-bottom:8px;}
+article h3{font-size:20px;margin:30px 0 10px;color:var(--red);}
+article p{margin:0 0 18px;text-align:justify;}
+article p:first-of-type:first-letter{
+  float:left;font-size:64px;line-height:52px;padding:6px 10px 0 0;font-weight:700;color:var(--red);}
+blockquote{border-left:4px solid var(--red);margin:28px 0;padding:6px 0 6px 22px;
+  font-size:22px;font-style:italic;color:#2b2b2b;}
+blockquote cite{display:block;font-family:Arial,Helvetica,sans-serif;font-size:13px;
+  font-style:normal;color:var(--gray);margin-top:8px;}
+.box{background:var(--boxbg);border-left:4px solid var(--red);padding:20px 24px;margin:30px 0;border-radius:2px;}
+.box h4{font-family:Arial,Helvetica,sans-serif;text-transform:uppercase;letter-spacing:1px;
+  font-size:13px;color:var(--red);margin:0 0 10px;font-weight:700;}
+.box p{margin:0 0 10px;font-size:15.5px;}
+.box ul{margin:0;padding-left:20px;}
+.box li{margin-bottom:6px;font-size:15px;}
+table{width:100%;border-collapse:collapse;margin:24px 0;font-family:Arial,Helvetica,sans-serif;font-size:14px;}
+th{background:var(--navy);color:#fff;text-align:left;padding:9px 10px;font-size:12.5px;text-transform:uppercase;letter-spacing:.4px;}
+td{padding:9px 10px;border-bottom:1px solid var(--line);vertical-align:top;}
+tr:nth-child(even) td{background:#F7F5EC;}
+.chart-wrap{margin:30px 0;padding:18px 20px 10px;background:#fff;border:1px solid var(--line);}
+.chart-title{font-family:Arial,Helvetica,sans-serif;font-weight:700;font-size:14px;margin-bottom:4px;}
+.chart-src{font-family:Arial,Helvetica,sans-serif;font-size:11px;color:var(--gray);margin-top:6px;}
+.glossary dt{font-weight:700;font-family:Arial,Helvetica,sans-serif;color:var(--navy);margin-top:10px;}
+.glossary dd{margin:2px 0 0;font-size:15px;color:#333;}
+.resources a{color:var(--navy);}
+hr.sep{border:none;border-top:1px solid var(--line);margin:48px 0;}
+.quiz{background:#fff;border:1px solid var(--line);border-radius:4px;padding:28px 26px;margin:20px 0;}
+.quiz h2{border-bottom:2px solid var(--red);}
+.quiz-q{margin-bottom:26px;padding-bottom:18px;border-bottom:1px dashed var(--line);}
+.quiz-q:last-of-type{border-bottom:none;}
+.q-text{font-family:Arial,Helvetica,sans-serif;font-weight:700;font-size:15.5px;margin-bottom:10px;}
+.q-options label{display:block;font-family:Arial,Helvetica,sans-serif;font-size:14.5px;
+  padding:7px 10px;border:1px solid var(--line);border-radius:3px;margin-bottom:6px;cursor:pointer;background:#fafaf6;}
+.q-options label:hover{background:#f0ede0;}
+.q-options input{margin-right:8px;}
+.q-options label.correct{background:#e6f4ea;border-color:#2e7d32;}
+.q-options label.incorrect{background:#fbe9e7;border-color:#c62828;}
+details.q-answer{margin-top:10px;font-family:Arial,Helvetica,sans-serif;font-size:14px;
+  background:var(--boxbg);border-radius:3px;padding:10px 14px;}
+details.q-answer summary{cursor:pointer;font-weight:700;color:var(--red);}
+details.q-answer p{margin:8px 0 0;font-size:14px;}
+.discussion{font-family:Arial,Helvetica,sans-serif;}
+.discussion ol{padding-left:22px;}
+.discussion li{margin-bottom:12px;font-size:15.5px;}
+.footer-credit{font-family:Arial,Helvetica,sans-serif;font-size:12px;color:var(--gray);
+  text-align:center;margin-top:50px;padding-top:20px;border-top:1px solid var(--line);}
+@media print{
+  body{font-size:12.5pt;}
+  .hero{background:var(--navy)!important;-webkit-print-color-adjust:exact;print-color-adjust:exact;}
+  th{background:var(--navy)!important;-webkit-print-color-adjust:exact;print-color-adjust:exact;}
+  .stat .num{color:var(--red)!important;-webkit-print-color-adjust:exact;print-color-adjust:exact;}
+  .box{-webkit-print-color-adjust:exact;print-color-adjust:exact;}
+}
+</style>
+</head>
+<body>
+<div class="hero"><div class="hero-inner">
+  <p class="kicker">GESTIÓN POR INDICADORES · UNIDAD 2</p>
+  <h1>El tablero y la brújula: por qué su empresa inmobiliaria necesita KPIs y OKRs, no uno u otro</h1>
+  <p class="deck">Los indicadores dicen dónde está parado el negocio. Los objetivos y resultados clave dicen hacia dónde debería moverse. Confundir ambos lenguajes es el error de gestión más común —y más caro— en las organizaciones inmobiliarias de América Latina.</p>
+  <div class="meta"><span><b>Lectura complementaria 2 de 3</b></span>
+<span>Business Intelligence para la Gestión Inmobiliaria</span>
+<span>Tiempo de lectura: 26–29 min</span>
+<span>Caso de estudio + autoevaluación incluidos</span></div>
+</div></div>
+<div class="wrap">
+  <div class="stats-bar"><div class="stat"><span class="num">0.6–0.7</span><span class="lbl">puntaje objetivo por trimestre en la metodología OKR ("ambicioso pero alcanzable")</span></div><div class="stat"><span class="num">68%</span><span class="lbl">de aumento en eficiencia reportado por firmas que integran herramientas de KPI</span></div><div class="stat"><span class="num">S/ 8,461</span><span class="lbl">precio promedio por m² en el segmento Lima Top al cierre de 2025</span></div></div>
+  <article>
+  
+<p>En una sala de juntas de una desarrolladora limeña, el gerente comercial presenta con orgullo su reporte trimestral: 46 unidades vendidas, S/ 38 millones en ingresos, un 12% de crecimiento interanual. Los números son correctos. El problema es la pregunta que nadie hace después: ¿y ahora qué? El reporte describe el pasado con precisión fotográfica, pero no dice nada sobre qué debería hacer diferente el equipo comercial el próximo trimestre. Ese vacío —entre medir el desempeño y dirigir la acción— es la falla más costosa en la gestión de datos de las organizaciones inmobiliarias, y es exactamente lo que separa a un Indicador Clave de Desempeño (KPI) de un Objetivo y Resultado Clave (OKR).</p>
+
+<h2>KPI: el tablero de instrumentos</h2>
+<p>Un KPI es, en esencia, una luz de advertencia en el tablero de un automóvil: indica el estado de una variable en un momento dado, sin prescribir qué hacer al respecto. El sector inmobiliario ha desarrollado un vocabulario propio y maduro de indicadores, organizados típicamente en tres familias.</p>
+
+<table>
+<tr><th>Familia</th><th>Indicador</th><th>Qué mide</th></tr>
+<tr><td rowspan="3">De proyecto</td><td>Velocidad de absorción</td><td>Unidades vendidas por período sobre el total ofertado</td></tr>
+<tr><td>Días en mercado (DOM)</td><td>Tiempo promedio entre el lanzamiento y el cierre de venta de una unidad</td></tr>
+<tr><td>Precio por m²</td><td>Valor de venta normalizado por superficie, comparable entre unidades y proyectos</td></tr>
+<tr><td rowspan="3">De activo</td><td>Cap rate</td><td>Ingreso operativo neto anual sobre el valor del activo</td></tr>
+<tr><td>NOI (Net Operating Income)</td><td>Ingresos operativos menos gastos operativos, antes de financiamiento</td></tr>
+<tr><td>Tasa de ocupación</td><td>Porcentaje de superficie o unidades efectivamente rentadas u ocupadas</td></tr>
+<tr><td rowspan="2">De portafolio</td><td>TIR (Tasa Interna de Retorno)</td><td>Rentabilidad anualizada esperada de un flujo de inversión</td></tr>
+<tr><td>Múltiplo de capital</td><td>Capital total retornado sobre el capital invertido</td></tr>
+</table>
+
+<p>Estos indicadores no son arbitrarios: son el lenguaje común que permite comparar un proyecto en San Isidro con uno en Trujillo, o una cartera de oficinas con una de retail. Al cierre de 2025, por ejemplo, el precio por m² en el segmento "Lima Top" —los seis distritos de mayor poder adquisitivo de la capital— promediaba S/ 8,461, con San Isidro Golf marcando el techo del mercado en S/ 12,097/m², mientras que La Molina ofrecía los <em>yields</em> más atractivos del segmento premium, del orden de 6.3% bruto anual. Ese tipo de benchmarking distrito por distrito es, precisamente, la función de un sistema de KPIs bien construido: hacer visibles las diferencias que la intuición no capta con la misma precisión.</p>
+
+<h2>El límite incómodo de los KPIs</h2>
+<p>Pero el vocabulario común esconde una trampa. Un analista que ha estudiado de cerca la adopción de indicadores en el sector inmobiliario comercial lo plantea sin rodeos: la mayoría de las firmas terminan adoptando KPIs casi idénticos —"aumentar los activos bajo gestión en 100 millones", "cerrar al menos 50 operaciones", "adquirir 15 nuevos activos multifamiliares Clase C"— que lucen impecables en una presentación pero no se traducen en pasos accionables. El indicador es claro; el resultado, con frecuencia, no llega.</p>
+
+<p>El problema no es el indicador en sí, sino su uso como sustituto de la estrategia. Un KPI describe una condición deseada ("ocupación del 95%"), pero no dice cómo llegar ahí, ni en qué orden, ni con qué prioridad frente a otros objetivos en competencia por los mismos recursos. Cuando una organización solo gestiona por KPIs, tiende a optimizar métricas de forma aislada —el equipo comercial persigue volumen, el equipo de gestión de activos persigue ocupación, el equipo financiero persigue margen— sin un mecanismo que alinee esos esfuerzos hacia una prioridad compartida en el tiempo.</p>
+
+<h2>OKR: la brújula trimestral</h2>
+<p>La metodología de Objetivos y Resultados Clave (OKR, por sus siglas en inglés) nació precisamente para llenar ese vacío. Formulada por Andy Grove en Intel durante la década de 1970 y popularizada por John Doerr, quien la introdujo en Google en 1999, la metodología separa deliberadamente dos preguntas que los KPIs suelen mezclar: hacia dónde vamos (el Objetivo, una meta cualitativa y ambiciosa) y cómo sabremos que llegamos (los Resultados Clave, entre tres y cinco métricas verificables).</p>
+
+<p>La disciplina de la metodología está en sus restricciones: un máximo de tres a cinco objetivos por trimestre, con un máximo de tres a cinco resultados clave cada uno, y un puntaje esperado de entre 0.6 y 0.7 sobre 1.0 —lo que la comunidad de práctica describe como "ambicioso pero alcanzable"—. Un puntaje de 1.0 sostenido en el tiempo no es una buena señal: sugiere que los objetivos se fijaron demasiado bajo.</p>
+
+<table>
+<tr><th>Dimensión</th><th>KPI</th><th>OKR</th></tr>
+<tr><td>Pregunta que responde</td><td>¿Cómo estamos?</td><td>¿Hacia dónde vamos y cómo lo sabremos?</td></tr>
+<tr><td>Naturaleza</td><td>Descriptiva, de monitoreo continuo</td><td>Prescriptiva, de dirección estratégica</td></tr>
+<tr><td>Horizonte típico</td><td>Permanente / mensual</td><td>Trimestral</td></tr>
+<tr><td>Umbral de éxito</td><td>Meta fija (cumplido / no cumplido)</td><td>Rango esperado (0.6–0.7 es éxito; 1.0 sugiere meta poco ambiciosa)</td></tr>
+<tr><td>Relación entre ambos</td><td colspan="2">Los KPIs alimentan el diagnóstico que informa qué Objetivos fijar; los Resultados Clave de un OKR con frecuencia <em>son</em> KPIs existentes, pero con una meta y un plazo específicos.</td></tr>
+</table>
+
+<div class="box">
+<h4>Caso de estudio — Un trimestre con OKR en una desarrolladora limeña (ejemplo ilustrativo)</h4>
+<p><strong>Objetivo:</strong> Consolidar el liderazgo comercial del proyecto insignia en el segmento Lima Top antes del cierre del segundo trimestre.</p>
+<ul>
+<li><strong>KR1:</strong> Reducir el DOM promedio de las unidades restantes de 145 a 100 días.</li>
+<li><strong>KR2:</strong> Elevar la tasa de conversión de citas calificadas a reservas del 18% al 27%, mediante un panel de inteligencia comercial que priorice leads por probabilidad de cierre.</li>
+<li><strong>KR3:</strong> Publicar un dashboard ejecutivo semanal de absorción y precio por m², compartido con el comité de inversión, con cero reportes manuales.</li>
+</ul>
+<p>Obsérvese la relación con los KPIs de la Unidad 2: el DOM y la tasa de conversión ya existían como indicadores de monitoreo continuo. Lo que el OKR añade es una meta numérica, un plazo trimestral y una narrativa de prioridad ("consolidar liderazgo comercial") que conecta la métrica con la estrategia del negocio.</p>
+</div>
+
+<h2>Integrar ambos lenguajes en un solo sistema de BI</h2>
+<p>La pregunta operativa para un analista de BI inmobiliario no es "¿KPI u OKR?", sino "¿cómo diseño un sistema donde ambos convivan sin duplicar esfuerzo?". La respuesta habitual en organizaciones maduras sigue una cadencia de dos velocidades: los KPIs se monitorean de forma continua —idealmente en tiempo real o con actualización semanal, mediante un dashboard operativo—, mientras que los OKR se revisan trimestralmente, en sesiones donde el comité directivo decide qué prioridades fijar a la luz de lo que los KPIs vienen mostrando.</p>
+
+<div class="chart-wrap">
+<div class="chart-title">Ejemplo ilustrativo: evolución del DOM bajo un OKR trimestral (días en mercado)</div>
+<svg viewBox="0 0 640 220" xmlns="http://www.w3.org/2000/svg" style="width:100%;height:auto;">
+  <g font-family="Arial,Helvetica,sans-serif" font-size="12">
+    <polyline points="60,40 190,70 320,110 450,150 580,170" fill="none" stroke="#C0392B" stroke-width="3"/>
+    <circle cx="60" cy="40" r="4" fill="#10151C"/>
+    <circle cx="190" cy="70" r="4" fill="#10151C"/>
+    <circle cx="320" cy="110" r="4" fill="#10151C"/>
+    <circle cx="450" cy="150" r="4" fill="#10151C"/>
+    <circle cx="580" cy="170" r="4" fill="#C0392B"/>
+    <text x="60" y="30" text-anchor="middle" font-weight="700">145</text>
+    <text x="190" y="60" text-anchor="middle" font-weight="700">130</text>
+    <text x="320" y="100" text-anchor="middle" font-weight="700">118</text>
+    <text x="450" y="140" text-anchor="middle" font-weight="700">106</text>
+    <text x="580" y="160" text-anchor="middle" font-weight="700" fill="#C0392B">100 (meta)</text>
+    <text x="60" y="195" text-anchor="middle">Sem 1</text>
+    <text x="190" y="195" text-anchor="middle">Sem 3</text>
+    <text x="320" y="195" text-anchor="middle">Sem 6</text>
+    <text x="450" y="195" text-anchor="middle">Sem 9</text>
+    <text x="580" y="195" text-anchor="middle">Sem 12</text>
+    <line x1="50" y1="180" x2="600" y2="180" stroke="#333" stroke-width="1"/>
+  </g>
+</svg>
+<div class="chart-src">Datos ilustrativos con fines pedagógicos, construidos a partir del caso de estudio de esta lectura.</div>
+</div>
+
+<p>Esta arquitectura de dos velocidades es, en el fondo, un problema de Business Intelligence: requiere una fuente de datos confiable y actualizada (los KPIs), una capa de visualización que la haga legible para la toma de decisión (el dashboard ejecutivo), y una disciplina organizacional que traduzca esa lectura en prioridades trimestrales (los OKR). Sin la primera capa, los OKR se fijan a ciegas; sin la segunda, ni siquiera se fijan.</p>
+
+<p>Es interesante notar que la propia industria del software de gestión de objetivos está incorporando inteligencia artificial para cerrar ese ciclo: las nuevas generaciones de herramientas OKR pueden sugerir resultados clave a partir de datos históricos, estimar la probabilidad de cumplimiento de un objetivo antes de que termine el trimestre, y generar automáticamente reportes de avance a partir de fuentes de datos conectadas —una convergencia directa entre la disciplina de gestión por objetivos y la automatización de reportes que se estudiará en la Unidad 3.</p>
+
+<div class="box">
+<h4>Términos clave</h4>
+<dl class="glossary">
+<dt>Cap rate</dt><dd>Tasa de capitalización: ingreso operativo neto anual dividido entre el valor del activo; mide el rendimiento no apalancado de una propiedad.</dd>
+<dt>NOI (Net Operating Income)</dt><dd>Ingreso operativo neto: ingresos por renta menos gastos operativos, antes de intereses, impuestos y depreciación.</dd>
+<dt>Objetivo (en OKR)</dt><dd>Meta cualitativa, ambiciosa e inspiradora que responde a "hacia dónde vamos".</dd>
+<dt>Resultado clave</dt><dd>Métrica cuantificable y verificable que demuestra si el Objetivo se está cumpliendo; entre 3 y 5 por Objetivo.</dd>
+<dt>North Star Metric</dt><dd>Métrica única que una organización elige como mejor predictor de su éxito a largo plazo, usada para alinear KPIs y OKR entre áreas.</dd>
+</dl>
+</div>
+
+  </article>
+  <hr class="sep">
+  
+<div class="box resources">
+<h4>Para profundizar — fuentes y recursos</h4>
+<ul>
+<li>Rob Finlay — "Leveraging OKRs in CRE to Improve Your Team's Performance and the Bottom Line" (análisis crítico de KPIs genéricos en bienes raíces comercial)</li>
+<li>Harvard Business Review — investigación sobre adopción de OKR y resultados en organizaciones de distintas industrias</li>
+<li>Lattice — guía práctica de plantillas OKR y metodología de puntaje</li>
+<li>insightsoftware — catálogo de KPIs y métricas inmobiliarias para reporting 2026</li>
+<li>Reportes trimestrales del BCRP sobre el mercado inmobiliario de Lima Metropolitana (benchmarking de precio y rentabilidad por distrito)</li>
+</ul>
+</div>
+
+  <hr class="sep">
+  <div class="quiz">
+  <h2>Autoevaluación de comprensión</h2><div class="quiz-q">
+  <p class="q-text">1. ¿Cuál es la diferencia fundamental entre un KPI y un OKR según esta lectura?</p>
+  <div class="q-options"><label><input type="radio" name="q1" data-correct="0"> Son exactamente lo mismo con distinto nombre</label>
+<label><input type="radio" name="q1" data-correct="1"> El KPI describe el estado actual; el OKR fija una dirección estratégica con meta y plazo</label>
+<label><input type="radio" name="q1" data-correct="0"> El OKR es solo para empresas de tecnología</label>
+<label><input type="radio" name="q1" data-correct="0"> El KPI siempre es financiero y el OKR siempre es comercial</label>
+</div>
+  <details class="q-answer" open>
+    <summary>Ver respuesta y explicación</summary>
+    <p><strong>Respuesta correcta: b) El KPI describe el estado actual; el OKR fija una dirección estratégica con meta y plazo.</strong> El KPI responde a '¿cómo estamos?' de forma continua, mientras que el OKR responde a '¿hacia dónde vamos y cómo lo sabremos?' dentro de un plazo trimestral definido.</p>
+  </details>
+</div><div class="quiz-q">
+  <p class="q-text">2. ¿Qué puntaje se considera saludable para un Resultado Clave al cierre de un trimestre, según la metodología OKR?</p>
+  <div class="q-options"><label><input type="radio" name="q2" data-correct="0"> Siempre 1.0 (cumplimiento total)</label>
+<label><input type="radio" name="q2" data-correct="1"> Entre 0.6 y 0.7</label>
+<label><input type="radio" name="q2" data-correct="0"> Menos de 0.3</label>
+<label><input type="radio" name="q2" data-correct="0"> No existe un rango de referencia</label>
+</div>
+  <details class="q-answer" open>
+    <summary>Ver respuesta y explicación</summary>
+    <p><strong>Respuesta correcta: b) Entre 0.6 y 0.7.</strong> Un puntaje de 0.6 a 0.7 se interpreta como 'ambicioso pero alcanzable'; un 1.0 sostenido sugiere que la meta se fijó por debajo del potencial real del equipo.</p>
+  </details>
+</div><div class="quiz-q">
+  <p class="q-text">3. Según el caso de estudio de la desarrolladora limeña, ¿qué indicador ya existente se convierte en Resultado Clave del OKR?</p>
+  <div class="q-options"><label><input type="radio" name="q3" data-correct="0"> El tipo de cambio</label>
+<label><input type="radio" name="q3" data-correct="1"> El DOM (días en mercado) y la tasa de conversión de citas a reservas</label>
+<label><input type="radio" name="q3" data-correct="0"> El número de empleados del área de marketing</label>
+<label><input type="radio" name="q3" data-correct="0"> El precio del dólar en Wall Street</label>
+</div>
+  <details class="q-answer" open>
+    <summary>Ver respuesta y explicación</summary>
+    <p><strong>Respuesta correcta: b) El DOM (días en mercado) y la tasa de conversión de citas a reservas.</strong> El ejemplo muestra cómo indicadores de monitoreo continuo (DOM, tasa de conversión) se transforman en Resultados Clave al asignárseles una meta numérica y un plazo trimestral.</p>
+  </details>
+</div><div class="quiz-q">
+  <p class="q-text">4. ¿Cuál es la crítica principal de Rob Finlay a la forma en que muchas firmas de bienes raíces comercial usan los KPIs?</p>
+  <div class="q-options"><label><input type="radio" name="q4" data-correct="0"> Que son demasiado complejos de calcular</label>
+<label><input type="radio" name="q4" data-correct="1"> Que muchas firmas adoptan KPIs casi idénticos que no se traducen en pasos accionables</label>
+<label><input type="radio" name="q4" data-correct="0"> Que los KPIs ya no se usan en la industria</label>
+<label><input type="radio" name="q4" data-correct="0"> Que solo sirven para reportes internos</label>
+</div>
+  <details class="q-answer" open>
+    <summary>Ver respuesta y explicación</summary>
+    <p><strong>Respuesta correcta: b) Que muchas firmas adoptan KPIs casi idénticos que no se traducen en pasos accionables.</strong> La crítica señala que KPIs genéricos y ubicuos entre firmas con operaciones distintas lucen bien en una presentación, pero no orientan decisiones concretas.</p>
+  </details>
+</div><div class="quiz-q">
+  <p class="q-text">5. ¿Qué papel cumple el Business Intelligence en la integración de KPIs y OKRs, según la lectura?</p>
+  <div class="q-options"><label><input type="radio" name="q5" data-correct="0"> Ninguno; son metodologías independientes del BI</label>
+<label><input type="radio" name="q5" data-correct="1"> Provee la fuente de datos confiable y la capa de visualización que conecta el monitoreo continuo (KPI) con la revisión estratégica trimestral (OKR)</label>
+<label><input type="radio" name="q5" data-correct="0"> El BI reemplaza por completo a los OKR</label>
+<label><input type="radio" name="q5" data-correct="0"> El BI solo sirve para KPIs financieros</label>
+</div>
+  <details class="q-answer" open>
+    <summary>Ver respuesta y explicación</summary>
+    <p><strong>Respuesta correcta: b) Provee la fuente de datos confiable y la capa de visualización que conecta el monitoreo continuo (KPI) con la revisión estratégica trimestral (OKR).</strong> El BI conecta ambos lenguajes: sin datos confiables y dashboards legibles, los OKR se fijan sin evidencia y los KPIs no se traducen en decisión estratégica.</p>
+  </details>
+</div>
+  </div>
+  <div class="box discussion">
+  <h4>Guía de discusión (sesión síncrona)</h4>
+  <ol>
+<li>Piense en un KPI que su organización monitorea hoy. ¿Podría convertirse en un Resultado Clave de un OKR trimestral? ¿Qué meta y qué plazo le pondría?</li>
+<li>La lectura advierte contra los KPIs genéricos ("cerrar 50 operaciones"). ¿Qué KPI de su sector le parece genuinamente específico a su operación, y por qué?</li>
+<li>¿Qué riesgos ve en fijar un puntaje esperado de 0.6–0.7 para los Resultados Clave, en una cultura organizacional acostumbrada a metas de cumplimiento del 100%?</li>
+<li>Diseñe, en parejas, un Objetivo trimestral con tres Resultados Clave para un área distinta a la comercial (por ejemplo, gestión de activos o marketing).</li>
+</ol>
+  </div>
+  <p class="footer-credit">Maestría en Inversiones y Finanzas Inmobiliarias · Escuela de Posgrado, Universidad Continental<br>
+  Business Intelligence para la Gestión Inmobiliaria — Dr. Leonardo Gonzales Tejeda</p>
+</div>
+<script>
+document.querySelectorAll('.quiz-q').forEach(function(q){
+  var opts = q.querySelectorAll('.q-options input');
+  opts.forEach(function(o){
+    o.addEventListener('change', function(){
+      q.querySelectorAll('.q-options label').forEach(function(l){l.classList.remove('correct','incorrect');});
+      opts.forEach(function(oo){
+        var lbl = oo.closest('label');
+        if(oo.checked){
+          lbl.classList.add(oo.dataset.correct === '1' ? 'correct' : 'incorrect');
+        }
+      });
+    });
+  });
+});
+</script>
+</body>
+</html>

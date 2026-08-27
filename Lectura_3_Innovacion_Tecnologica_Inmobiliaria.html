@@ -1,0 +1,276 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>El ladrillo aprende a pensar: la carrera de la innovación tecnológica en el mercado inmobiliario</title>
+<style>
+:root{
+  --ink:#1a1a1a; --paper:#FDFCF6; --red:#C0392B; --navy:#10151C;
+  --gray:#6b6b6b; --line:#dcd7c9; --boxbg:#F4F1E7;
+}
+*{box-sizing:border-box;}
+html,body{margin:0;padding:0;background:var(--paper);color:var(--ink);
+  font-family:Georgia,'Times New Roman',serif; font-size:17px; line-height:1.65;}
+.wrap{max-width:760px;margin:0 auto;padding:0 28px 80px;}
+.hero{background:var(--navy);color:#fff;padding:52px 28px 40px;margin-bottom:8px;}
+.hero-inner{max-width:760px;margin:0 auto;}
+.kicker{font-family:Arial,Helvetica,sans-serif;text-transform:uppercase;
+  letter-spacing:2.5px;color:#E8B84B;font-size:13px;font-weight:700;margin:0 0 14px;}
+.hero h1{font-size:38px;line-height:1.15;margin:0 0 16px;font-weight:700;}
+.deck{font-size:19px;font-style:italic;color:#cfd3d8;margin:0 0 22px;line-height:1.5;}
+.meta{font-family:Arial,Helvetica,sans-serif;font-size:12.5px;color:#9aa0a6;
+  border-top:1px solid #333c47;padding-top:14px;display:flex;flex-wrap:wrap;gap:18px;}
+.meta b{color:#e6e6e6;}
+.stats-bar{display:flex;gap:0;border-bottom:3px solid var(--red);margin-bottom:36px;flex-wrap:wrap;}
+.stat{flex:1;min-width:150px;padding:16px 18px;border-right:1px solid var(--line);}
+.stat:last-child{border-right:none;}
+.stat .num{font-family:Arial,Helvetica,sans-serif;font-weight:800;font-size:26px;color:var(--red);display:block;}
+.stat .lbl{font-family:Arial,Helvetica,sans-serif;font-size:11.5px;color:var(--gray);text-transform:uppercase;letter-spacing:.5px;}
+article h2{font-size:26px;margin:44px 0 14px;border-bottom:2px solid var(--ink);padding-bottom:8px;}
+article h3{font-size:20px;margin:30px 0 10px;color:var(--red);}
+article p{margin:0 0 18px;text-align:justify;}
+article p:first-of-type:first-letter{
+  float:left;font-size:64px;line-height:52px;padding:6px 10px 0 0;font-weight:700;color:var(--red);}
+blockquote{border-left:4px solid var(--red);margin:28px 0;padding:6px 0 6px 22px;
+  font-size:22px;font-style:italic;color:#2b2b2b;}
+blockquote cite{display:block;font-family:Arial,Helvetica,sans-serif;font-size:13px;
+  font-style:normal;color:var(--gray);margin-top:8px;}
+.box{background:var(--boxbg);border-left:4px solid var(--red);padding:20px 24px;margin:30px 0;border-radius:2px;}
+.box h4{font-family:Arial,Helvetica,sans-serif;text-transform:uppercase;letter-spacing:1px;
+  font-size:13px;color:var(--red);margin:0 0 10px;font-weight:700;}
+.box p{margin:0 0 10px;font-size:15.5px;}
+.box ul{margin:0;padding-left:20px;}
+.box li{margin-bottom:6px;font-size:15px;}
+table{width:100%;border-collapse:collapse;margin:24px 0;font-family:Arial,Helvetica,sans-serif;font-size:14px;}
+th{background:var(--navy);color:#fff;text-align:left;padding:9px 10px;font-size:12.5px;text-transform:uppercase;letter-spacing:.4px;}
+td{padding:9px 10px;border-bottom:1px solid var(--line);vertical-align:top;}
+tr:nth-child(even) td{background:#F7F5EC;}
+.chart-wrap{margin:30px 0;padding:18px 20px 10px;background:#fff;border:1px solid var(--line);}
+.chart-title{font-family:Arial,Helvetica,sans-serif;font-weight:700;font-size:14px;margin-bottom:4px;}
+.chart-src{font-family:Arial,Helvetica,sans-serif;font-size:11px;color:var(--gray);margin-top:6px;}
+.glossary dt{font-weight:700;font-family:Arial,Helvetica,sans-serif;color:var(--navy);margin-top:10px;}
+.glossary dd{margin:2px 0 0;font-size:15px;color:#333;}
+.resources a{color:var(--navy);}
+hr.sep{border:none;border-top:1px solid var(--line);margin:48px 0;}
+.quiz{background:#fff;border:1px solid var(--line);border-radius:4px;padding:28px 26px;margin:20px 0;}
+.quiz h2{border-bottom:2px solid var(--red);}
+.quiz-q{margin-bottom:26px;padding-bottom:18px;border-bottom:1px dashed var(--line);}
+.quiz-q:last-of-type{border-bottom:none;}
+.q-text{font-family:Arial,Helvetica,sans-serif;font-weight:700;font-size:15.5px;margin-bottom:10px;}
+.q-options label{display:block;font-family:Arial,Helvetica,sans-serif;font-size:14.5px;
+  padding:7px 10px;border:1px solid var(--line);border-radius:3px;margin-bottom:6px;cursor:pointer;background:#fafaf6;}
+.q-options label:hover{background:#f0ede0;}
+.q-options input{margin-right:8px;}
+.q-options label.correct{background:#e6f4ea;border-color:#2e7d32;}
+.q-options label.incorrect{background:#fbe9e7;border-color:#c62828;}
+details.q-answer{margin-top:10px;font-family:Arial,Helvetica,sans-serif;font-size:14px;
+  background:var(--boxbg);border-radius:3px;padding:10px 14px;}
+details.q-answer summary{cursor:pointer;font-weight:700;color:var(--red);}
+details.q-answer p{margin:8px 0 0;font-size:14px;}
+.discussion{font-family:Arial,Helvetica,sans-serif;}
+.discussion ol{padding-left:22px;}
+.discussion li{margin-bottom:12px;font-size:15.5px;}
+.footer-credit{font-family:Arial,Helvetica,sans-serif;font-size:12px;color:var(--gray);
+  text-align:center;margin-top:50px;padding-top:20px;border-top:1px solid var(--line);}
+@media print{
+  body{font-size:12.5pt;}
+  .hero{background:var(--navy)!important;-webkit-print-color-adjust:exact;print-color-adjust:exact;}
+  th{background:var(--navy)!important;-webkit-print-color-adjust:exact;print-color-adjust:exact;}
+  .stat .num{color:var(--red)!important;-webkit-print-color-adjust:exact;print-color-adjust:exact;}
+  .box{-webkit-print-color-adjust:exact;print-color-adjust:exact;}
+}
+</style>
+</head>
+<body>
+<div class="hero"><div class="hero-inner">
+  <p class="kicker">TRANSFORMACIÓN DIGITAL · UNIDAD 3</p>
+  <h1>El ladrillo aprende a pensar: la carrera de la innovación tecnológica en el mercado inmobiliario</h1>
+  <p class="deck">Gemelos digitales que se recorren con gafas de realidad virtual, algoritmos que tasan un departamento en segundos, agentes conversacionales que atienden todo el día. La innovación ya llegó al sector inmobiliario global. La pregunta para América Latina no es si adoptarla, sino a qué velocidad.</p>
+  <div class="meta"><span><b>Lectura complementaria 3 de 3</b></span>
+<span>Business Intelligence para la Gestión Inmobiliaria</span>
+<span>Tiempo de lectura: 27–30 min</span>
+<span>Caso de estudio + autoevaluación incluidos</span></div>
+</div></div>
+<div class="wrap">
+  <div class="stats-bar"><div class="stat"><span class="num">36% → 90%</span><span class="lbl">empresas inmobiliarias globales que usan IA: adopción actual y proyección a 2030</span></div><div class="stat"><span class="num">US$ 110–180 mM</span><span class="lbl">valor estimado que la IA generativa podría aportar al sector inmobiliario global</span></div><div class="stat"><span class="num">10</span><span class="lbl">edificios inteligentes por millón de habitantes en América Latina, frente a mercados líderes</span></div></div>
+  <article>
+  
+<p>Imagine a un comprador de vivienda en 2016, agendando cinco visitas presenciales un sábado, caminando entre departamentos en obra gris con un plano impreso en la mano. Ahora imagine a ese mismo comprador en 2026, recorriendo un gemelo digital del proyecto completo con gafas de realidad virtual desde su sala, mientras un agente conversacional impulsado por inteligencia artificial responde sus preguntas sobre financiamiento en menos de un minuto, cualquier día de la semana, a cualquier hora. Ambas escenas describen el mismo producto —un departamento por construir— pero el proceso de decisión que las envuelve pertenece a dos eras distintas.</p>
+
+<p>Esa transición ya no es una previsión futurista: es, según la evidencia disponible, la realidad operativa de una porción creciente y mayoritaria del sector. La pregunta que esta lectura busca responder no es si la innovación tecnológica está transformando el mercado inmobiliario —eso ya es un hecho documentado— sino cómo se distribuye esa transformación entre regiones, y qué significa para una organización inmobiliaria latinoamericana estar del lado correcto de esa curva.</p>
+
+<h2>La curva de adopción global</h2>
+<p>Las cifras del último año trazan una curva de adopción inusualmente empinada para un sector tradicionalmente conservador. Estimaciones de la consultora SoftKraft sitúan en 36% la proporción de empresas inmobiliarias globales que ya utilizan alguna forma de inteligencia artificial, con una proyección de que esa cifra alcance el 90% hacia 2030. En paralelo, otras firmas del sector reportan una cifra más alta y más reciente: 85% de las firmas inmobiliarias ya habrían adoptado herramientas de IA para operaciones hacia 2026, un salto que —si se sostiene la tendencia general de adopción de inteligencia artificial generativa en el mundo empresarial, que pasó de 33% a 79% de las organizaciones en menos de tres años— resulta consistente con el ritmo observado en otras industrias.</p>
+
+<div class="chart-wrap">
+<div class="chart-title">Adopción de IA en el sector inmobiliario: estimaciones 2025–2030 (%)</div>
+<svg viewBox="0 0 640 240" xmlns="http://www.w3.org/2000/svg" style="width:100%;height:auto;">
+  <g font-family="Arial,Helvetica,sans-serif" font-size="12">
+    <rect x="70" y="150" width="70" height="60" fill="#10151C"/>
+    <rect x="200" y="88" width="70" height="122" fill="#10151C"/>
+    <rect x="330" y="40" width="70" height="170" fill="#C0392B"/>
+    <text x="105" y="144" text-anchor="middle" font-weight="700">36%</text>
+    <text x="235" y="82" text-anchor="middle" font-weight="700">85%</text>
+    <text x="365" y="34" text-anchor="middle" font-weight="700" fill="#C0392B">90%</text>
+    <text x="105" y="228" text-anchor="middle">2025</text>
+    <text x="235" y="228" text-anchor="middle">2026</text>
+    <text x="365" y="228" text-anchor="middle">2030 (proy.)</text>
+    <line x1="50" y1="210" x2="500" y2="210" stroke="#333" stroke-width="1"/>
+  </g>
+</svg>
+<div class="chart-src">Fuente: elaboración propia con estimaciones de SoftKraft (2025) y adivor.com.mx / Adobe-McKinsey (2026). Las cifras provienen de metodologías distintas y deben leerse como rango indicativo, no como serie continua.</div>
+</div>
+
+<p>El valor económico en juego no es menor: análisis de McKinsey citados por la industria estiman que la inteligencia artificial generativa podría aportar entre US$ 110,000 y US$ 180,000 millones de valor al sector inmobiliario global, principalmente mediante la optimización de decisiones de inversión y operación. Casos documentados de retorno sobre la inversión en herramientas específicas alcanzan cifras de hasta 708% en implementaciones puntuales —una cifra que exige, por supuesto, la cautela habitual frente a casos de éxito seleccionados, pero que ilustra la magnitud de la oportunidad percibida por early adopters.</p>
+
+<h2>Dónde se concentra la innovación: del chatbot al gemelo digital</h2>
+<p>La adopción no es homogénea entre tecnologías. Un mapa razonable del estado del arte distingue al menos cinco categorías, con niveles de madurez muy distintos entre mercados desarrollados y América Latina.</p>
+
+<table>
+<tr><th>Categoría</th><th>Qué resuelve</th><th>Madurez global</th><th>Madurez en LatAm</th></tr>
+<tr><td>Modelos de Valoración Automática (AVM)</td><td>Estimación masiva y rápida del valor de mercado de un inmueble mediante machine learning</td><td>Alta</td><td>Emergente</td></tr>
+<tr><td>Agentes conversacionales / IA agéntica</td><td>Atención y calificación de prospectos 24/7, integrada a CRM</td><td>Alta</td><td>En expansión acelerada</td></tr>
+<tr><td>Gemelos digitales y realidad virtual</td><td>Recorridos inmersivos de proyectos antes de su construcción</td><td>Media-alta</td><td>Incipiente, con casos líderes puntuales</td></tr>
+<tr><td>Tokenización y contratos inteligentes</td><td>Fraccionamiento de la propiedad de un activo y automatización de acuerdos</td><td>Media</td><td>Muy incipiente</td></tr>
+<tr><td>Certificación ESG y edificios inteligentes</td><td>Gestión energética y sostenibilidad del activo construido</td><td>Media-alta</td><td>Baja, con brecha estructural</td></tr>
+</table>
+
+<p>Esa última fila merece atención especial. Un informe reciente de Siemens y Latinometrics revela que la región cuenta con apenas 10 edificios inteligentes por millón de habitantes y enfrenta el reto de triplicar su ritmo de modernización para cumplir las metas de descarbonización del entorno construido —un sector responsable, a escala global, de cerca del 30% del consumo energético mundial y alrededor del 40% de las emisiones de CO₂—. La brecha no es solo tecnológica: es climática.</p>
+
+<div class="box">
+<h4>Caso de estudio — Dos velocidades de innovación en la región</h4>
+<p><strong>Chile — gemelos digitales con realidad virtual y blockchain.</strong> Una plataforma tecnológica chilena ha desarrollado un sistema que combina digitalización de espacios, algoritmos de autocompletamiento de información y contratos inteligentes basados en blockchain, diseñado para funcionar tanto en dispositivos móviles como en gafas de realidad virtual —una propuesta que sus propios impulsores describen como inédita en la región—. El objetivo declarado es transformar la relación entre comprador, vendedor y desarrollador en una experiencia compartida y no en una transacción puntual. La resistencia, sin embargo, persiste: los colegios inmobiliarios locales mantienen limitaciones geográficas y burocráticas que frenan la escalabilidad de este tipo de innovación.</p>
+<p><strong>México — proptechs que capturan el mercado con IA aplicada a ventas.</strong> Plataformas como La Haus y Doorvel se citan como referentes del ecosistema PropTech mexicano —el segundo más grande de la región—, con casos de crecimiento acelerado atribuidos en buena medida a la aplicación de inteligencia artificial en la calificación de prospectos y la gestión comercial. En paralelo, agencias inmobiliarias mexicanas que han adoptado IA conversacional reportan tasas de conversión de citas calificadas hasta 35% superiores a los métodos de seguimiento telefónico tradicional, al atender el interés del comprador en el momento exacto de su búsqueda, las 24 horas del día.</p>
+<p>La lectura para el Perú es directa: la innovación relevante no siempre requiere la tecnología más sofisticada disponible en el mundo, sino la que resuelve el cuello de botella específico del mercado local —sea la velocidad de respuesta comercial, la fricción regulatoria o la brecha de eficiencia energética.</p>
+</div>
+
+<h2>La ventana de oportunidad latinoamericana</h2>
+<p>Existe una lectura optimista de la brecha de adopción, y vale la pena tomarla en serio. Como lo plantea Carlos Rousseau, socio gerente de REACH LATAM, el acceso a tecnología ha nivelado las condiciones de competencia en la región: "hoy ya con un smartphone y con sistemas de IA que son gratis ya podemos competir con los grandes, ya no hay excusas". La observación es relevante para el contexto peruano: una proptech pequeña o una desarrolladora mediana no necesita el presupuesto de una gran corporación para implementar un agente conversacional, un modelo de scoring de prospectos o un dashboard ejecutivo automatizado. La barrera de entrada a la innovación de datos ha bajado más rápido que la barrera de entrada al capital inmobiliario tradicional.</p>
+
+<p>Sin embargo, los datos de inversión sugieren que esa nivelación aún no se traduce en flujo de capital de riesgo hacia la región: en un período reciente de doce meses analizado por firmas especializadas en seguimiento de financiamiento PropTech, América Latina registró apenas un acuerdo de capital por US$ 16 millones, frente a nueve acuerdos en Norteamérica y cinco en Asia-Pacífico. La región genera ideas y casos de uso relevantes, pero todavía no atrae el capital de riesgo necesario para escalarlos al ritmo de otras geografías.</p>
+
+<blockquote>"La tecnología ya está disponible y es, en gran medida, accesible. Lo que todavía falta en América Latina no es la innovación: es el capital y la regulación que la escalen."<cite>— Síntesis del panorama descrito por analistas del ecosistema PropTech regional, 2026</cite></blockquote>
+
+<h2>Barreras estructurales a la adopción</h2>
+<p>Cuatro barreras recurren en los análisis del sector, y todas son relevantes para el diseño de una estrategia de transformación digital inmobiliaria en el Perú: la fragmentación regulatoria entre municipalidades y colegios profesionales, que multiplica los costos de cumplimiento de cualquier solución que opere a escala nacional; la resistencia institucional de actores establecidos, que perciben la innovación tecnológica como una amenaza a su modelo de intermediación tradicional; la brecha de talento especializado en analítica de datos y gobernanza tecnológica aplicada al sector inmobiliario; y la persistencia de un mercado informal significativo, que por definición queda fuera del alcance de cualquier plataforma digital de captura de datos.</p>
+
+<p>A estas se suma una quinta barrera, de naturaleza regulatoria y aún incipiente en la región: el marco normativo sobre el uso de inteligencia artificial en decisiones que afectan a consumidores. En Estados Unidos, California ya exige —desde enero de 2026— el etiquetado de contenido generado por IA bajo su ley SB 942, con obligaciones adicionales sobre sistemas de toma de decisiones automatizada (ADMT) que entrarán en vigor en 2027. Es razonable anticipar que marcos regulatorios similares —sobre transparencia algorítmica en tasación automática, por ejemplo— lleguen a América Latina en los próximos años, y que las organizaciones que empiecen a documentar y auditar sus propios modelos de IA hoy tengan una ventaja de cumplimiento mañana.</p>
+
+<h2>Qué significa esto para el gestor de BI inmobiliario</h2>
+<p>La conclusión operativa de esta lectura no es "adoptar toda tecnología disponible", sino desarrollar el criterio para priorizar cuál adoptar primero, en función de tres preguntas: ¿qué cuello de botella específico de mi organización resuelve esta tecnología?, ¿qué calidad de datos requiere para funcionar bien, y la tengo?, y ¿qué exposición regulatoria o reputacional introduce si algo sale mal? Esas tres preguntas —no el entusiasmo por la novedad— son las que deberían guiar cualquier proyecto de transformación digital dentro de una organización inmobiliaria, y son, en última instancia, el cierre natural del ciclo de esta asignatura: del dato (Unidad 1), a la decisión (Unidad 2), a la innovación gobernada (Unidad 3).</p>
+
+<div class="box">
+<h4>Términos clave</h4>
+<dl class="glossary">
+<dt>PropTech</dt><dd>Contracción de "property technology"; empresas y soluciones tecnológicas orientadas a la gestión, transacción y desarrollo de bienes inmuebles.</dd>
+<dt>Gemelo digital</dt><dd>Réplica virtual de un espacio o proyecto físico, navegable y actualizable, usada para recorridos, simulación y toma de decisiones antes o durante la construcción.</dd>
+<dt>AVM (Automated Valuation Model)</dt><dd>Modelo estadístico o de machine learning que estima el valor de mercado de un inmueble a partir de datos comparables, sin intervención de un tasador humano en cada caso.</dd>
+<dt>IA agéntica</dt><dd>Sistemas de inteligencia artificial capaces de ejecutar tareas de forma autónoma y secuencial (por ejemplo, calificar un prospecto, agendar una cita y hacer seguimiento) sin supervisión humana en cada paso.</dd>
+<dt>Tokenización</dt><dd>Representación digital de la propiedad (o de una fracción de ella) de un activo inmobiliario mediante un registro basado en blockchain, que permite su compraventa fraccionada.</dd>
+</dl>
+</div>
+
+  </article>
+  <hr class="sep">
+  
+<div class="box resources">
+<h4>Para profundizar — fuentes y recursos</h4>
+<ul>
+<li>SoftKraft — estimaciones de adopción de IA en el sector inmobiliario global, 2025–2030</li>
+<li>McKinsey &amp; Company — estimaciones de valor generado por IA generativa en bienes raíces</li>
+<li>Siemens y Latinometrics — informe sobre densidad de edificios inteligentes en América Latina</li>
+<li>New Market Pitch — seguimiento de financiamiento de capital de riesgo en PropTech, 2025–2026</li>
+<li>Centro Urbano — cobertura del ecosistema PropTech e innovación en América Latina</li>
+<li>Precedence Research — proyecciones del mercado global de PropTech a 2035</li>
+</ul>
+</div>
+
+  <hr class="sep">
+  <div class="quiz">
+  <h2>Autoevaluación de comprensión</h2><div class="quiz-q">
+  <p class="q-text">1. Según las estimaciones citadas en la lectura, ¿qué porcentaje de empresas inmobiliarias globales se proyecta que use IA hacia 2030?</p>
+  <div class="q-options"><label><input type="radio" name="q1" data-correct="0"> 30%</label>
+<label><input type="radio" name="q1" data-correct="0"> 50%</label>
+<label><input type="radio" name="q1" data-correct="1"> 90%</label>
+<label><input type="radio" name="q1" data-correct="0"> 100%</label>
+</div>
+  <details class="q-answer" open>
+    <summary>Ver respuesta y explicación</summary>
+    <p><strong>Respuesta correcta: c) 90%.</strong> Las estimaciones de SoftKraft sitúan la adopción actual en 36% y proyectan que alcance el 90% hacia 2030.</p>
+  </details>
+</div><div class="quiz-q">
+  <p class="q-text">2. ¿Qué tecnología combina digitalización de espacios, realidad virtual y contratos inteligentes, según el caso de estudio chileno?</p>
+  <div class="q-options"><label><input type="radio" name="q2" data-correct="0"> Un CRM tradicional</label>
+<label><input type="radio" name="q2" data-correct="1"> Una plataforma de gemelos digitales con blockchain</label>
+<label><input type="radio" name="q2" data-correct="0"> Un sistema de contabilidad</label>
+<label><input type="radio" name="q2" data-correct="0"> Un simple catálogo de fotos</label>
+</div>
+  <details class="q-answer" open>
+    <summary>Ver respuesta y explicación</summary>
+    <p><strong>Respuesta correcta: b) Una plataforma de gemelos digitales con blockchain.</strong> El caso chileno describe una plataforma que integra digitalización de espacios, realidad virtual y contratos inteligentes basados en blockchain.</p>
+  </details>
+</div><div class="quiz-q">
+  <p class="q-text">3. ¿Cuál es la principal barrera que enfrenta la innovación en edificios inteligentes en América Latina, según el informe de Siemens y Latinometrics?</p>
+  <div class="q-options"><label><input type="radio" name="q3" data-correct="0"> Exceso de edificios inteligentes ya construidos</label>
+<label><input type="radio" name="q3" data-correct="1"> Una densidad de apenas 10 edificios inteligentes por millón de habitantes, con necesidad de triplicar el ritmo de modernización</label>
+<label><input type="radio" name="q3" data-correct="0"> Falta de interés de los gobiernos en el tema climático</label>
+<label><input type="radio" name="q3" data-correct="0"> El sector construido no consume energía significativa</label>
+</div>
+  <details class="q-answer" open>
+    <summary>Ver respuesta y explicación</summary>
+    <p><strong>Respuesta correcta: b) Una densidad de apenas 10 edificios inteligentes por millón de habitantes, con necesidad de triplicar el ritmo de modernización.</strong> El informe señala una densidad de 10 edificios inteligentes por millón de habitantes y la necesidad de triplicar el ritmo de modernización para cumplir metas de descarbonización.</p>
+  </details>
+</div><div class="quiz-q">
+  <p class="q-text">4. ¿Qué revela la comparación de financiamiento PropTech entre regiones citada en la lectura?</p>
+  <div class="q-options"><label><input type="radio" name="q4" data-correct="0"> América Latina lidera la inversión mundial en PropTech</label>
+<label><input type="radio" name="q4" data-correct="1"> América Latina registró muchos menos acuerdos de capital de riesgo que Norteamérica y Asia-Pacífico en el período analizado</label>
+<label><input type="radio" name="q4" data-correct="0"> No existe inversión de capital de riesgo en PropTech en ninguna región</label>
+<label><input type="radio" name="q4" data-correct="0"> Todas las regiones reciben el mismo nivel de inversión</label>
+</div>
+  <details class="q-answer" open>
+    <summary>Ver respuesta y explicación</summary>
+    <p><strong>Respuesta correcta: b) América Latina registró muchos menos acuerdos de capital de riesgo que Norteamérica y Asia-Pacífico en el período analizado.</strong> En el período analizado, América Latina registró un acuerdo por US$16 millones, frente a nueve en Norteamérica y cinco en Asia-Pacífico.</p>
+  </details>
+</div><div class="quiz-q">
+  <p class="q-text">5. ¿Cuáles son las tres preguntas que la lectura propone para priorizar la adopción de una tecnología en una organización inmobiliaria?</p>
+  <div class="q-options"><label><input type="radio" name="q5" data-correct="0"> Precio, marca y país de origen de la tecnología</label>
+<label><input type="radio" name="q5" data-correct="1"> Qué cuello de botella resuelve, qué calidad de datos requiere y qué exposición regulatoria introduce</label>
+<label><input type="radio" name="q5" data-correct="0"> Cuántos empleados tiene el proveedor de la tecnología</label>
+<label><input type="radio" name="q5" data-correct="0"> Si la tecnología es la más reciente del mercado</label>
+</div>
+  <details class="q-answer" open>
+    <summary>Ver respuesta y explicación</summary>
+    <p><strong>Respuesta correcta: b) Qué cuello de botella resuelve, qué calidad de datos requiere y qué exposición regulatoria introduce.</strong> La lectura propone evaluar el cuello de botella que resuelve, la calidad de datos que requiere y la exposición regulatoria o reputacional que introduce, en lugar de adoptar por simple entusiasmo tecnológico.</p>
+  </details>
+</div>
+  </div>
+  <div class="box discussion">
+  <h4>Guía de discusión (sesión síncrona)</h4>
+  <ol>
+<li>De las cinco categorías de innovación tecnológica presentadas en la tabla, ¿cuál tiene mayor potencial de impacto inmediato en su organización o mercado, y por qué?</li>
+<li>La lectura contrasta el caso chileno (gemelos digitales, blockchain) con el mexicano (IA aplicada a ventas). ¿Qué combinación de ambos enfoques podría ser relevante para el mercado peruano?</li>
+<li>¿Qué barrera regulatoria o institucional específica del Perú podría frenar la adopción de IA agéntica en la atención comercial inmobiliaria?</li>
+<li>Si su organización tuviera que elegir una sola tecnología de esta lectura para implementar en los próximos seis meses, ¿cuál sería y qué KPI usaría para medir su éxito (conectando con la Unidad 2)?</li>
+</ol>
+  </div>
+  <p class="footer-credit">Maestría en Inversiones y Finanzas Inmobiliarias · Escuela de Posgrado, Universidad Continental<br>
+  Business Intelligence para la Gestión Inmobiliaria — Dr. Leonardo Gonzales Tejeda</p>
+</div>
+<script>
+document.querySelectorAll('.quiz-q').forEach(function(q){
+  var opts = q.querySelectorAll('.q-options input');
+  opts.forEach(function(o){
+    o.addEventListener('change', function(){
+      q.querySelectorAll('.q-options label').forEach(function(l){l.classList.remove('correct','incorrect');});
+      opts.forEach(function(oo){
+        var lbl = oo.closest('label');
+        if(oo.checked){
+          lbl.classList.add(oo.dataset.correct === '1' ? 'correct' : 'incorrect');
+        }
+      });
+    });
+  });
+});
+</script>
+</body>
+</html>

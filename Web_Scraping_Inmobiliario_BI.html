@@ -1,0 +1,346 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>Web scraping: la mina de datos que ningún portal regala</title>
+<style>
+:root{
+  --ink:#1a1a1a; --paper:#FDFCF6; --red:#C0392B; --navy:#10151C;
+  --gray:#6b6b6b; --line:#dcd7c9; --boxbg:#F4F1E7;
+}
+*{box-sizing:border-box;}
+html,body{margin:0;padding:0;background:var(--paper);color:var(--ink);
+  font-family:Georgia,'Times New Roman',serif; font-size:17px; line-height:1.65;}
+.wrap{max-width:760px;margin:0 auto;padding:0 28px 80px;}
+.hero{background:var(--navy);color:#fff;padding:52px 28px 40px;margin-bottom:8px;}
+.hero-inner{max-width:760px;margin:0 auto;}
+.kicker{font-family:Arial,Helvetica,sans-serif;text-transform:uppercase;
+  letter-spacing:2.5px;color:#E8B84B;font-size:13px;font-weight:700;margin:0 0 14px;}
+.hero h1{font-size:38px;line-height:1.15;margin:0 0 16px;font-weight:700;}
+.deck{font-size:19px;font-style:italic;color:#cfd3d8;margin:0 0 22px;line-height:1.5;}
+.meta{font-family:Arial,Helvetica,sans-serif;font-size:12.5px;color:#9aa0a6;
+  border-top:1px solid #333c47;padding-top:14px;display:flex;flex-wrap:wrap;gap:18px;}
+.meta b{color:#e6e6e6;}
+.stats-bar{display:flex;gap:0;border-bottom:3px solid var(--red);margin-bottom:36px;flex-wrap:wrap;}
+.stat{flex:1;min-width:150px;padding:16px 18px;border-right:1px solid var(--line);}
+.stat:last-child{border-right:none;}
+.stat .num{font-family:Arial,Helvetica,sans-serif;font-weight:800;font-size:26px;color:var(--red);display:block;}
+.stat .lbl{font-family:Arial,Helvetica,sans-serif;font-size:11.5px;color:var(--gray);text-transform:uppercase;letter-spacing:.5px;}
+article h2{font-size:26px;margin:44px 0 14px;border-bottom:2px solid var(--ink);padding-bottom:8px;}
+article h3{font-size:20px;margin:30px 0 10px;color:var(--red);}
+article p{margin:0 0 18px;text-align:justify;}
+article > p:first-of-type:first-letter{
+  float:left;font-size:64px;line-height:52px;padding:6px 10px 0 0;font-weight:700;color:var(--red);}
+blockquote{border-left:4px solid var(--red);margin:28px 0;padding:6px 0 6px 22px;
+  font-size:22px;font-style:italic;color:#2b2b2b;}
+blockquote cite{display:block;font-family:Arial,Helvetica,sans-serif;font-size:13px;
+  font-style:normal;color:var(--gray);margin-top:8px;}
+.box{background:var(--boxbg);border-left:4px solid var(--red);padding:20px 24px;margin:30px 0;border-radius:2px;}
+.box h4{font-family:Arial,Helvetica,sans-serif;text-transform:uppercase;letter-spacing:1px;
+  font-size:13px;color:var(--red);margin:0 0 10px;font-weight:700;}
+.box p{margin:0 0 10px;font-size:15.5px;}
+.box ul{margin:0;padding-left:20px;}
+.box li{margin-bottom:6px;font-size:15px;}
+table{width:100%;border-collapse:collapse;margin:24px 0;font-family:Arial,Helvetica,sans-serif;font-size:14px;}
+th{background:var(--navy);color:#fff;text-align:left;padding:9px 10px;font-size:12.5px;text-transform:uppercase;letter-spacing:.4px;}
+td{padding:9px 10px;border-bottom:1px solid var(--line);vertical-align:top;}
+tr:nth-child(even) td{background:#F7F5EC;}
+.chart-wrap{margin:30px 0;padding:18px 20px 10px;background:#fff;border:1px solid var(--line);}
+.chart-title{font-family:Arial,Helvetica,sans-serif;font-weight:700;font-size:14px;margin-bottom:4px;}
+.chart-src{font-family:Arial,Helvetica,sans-serif;font-size:11px;color:var(--gray);margin-top:6px;}
+.glossary dt{font-weight:700;font-family:Arial,Helvetica,sans-serif;color:var(--navy);margin-top:10px;}
+.glossary dd{margin:2px 0 0;font-size:15px;color:#333;}
+.resources a{color:var(--navy);}
+hr.sep{border:none;border-top:1px solid var(--line);margin:48px 0;}
+.quiz{background:#fff;border:1px solid var(--line);border-radius:4px;padding:28px 26px;margin:20px 0;}
+.quiz h2{border-bottom:2px solid var(--red);}
+.quiz-q{margin-bottom:26px;padding-bottom:18px;border-bottom:1px dashed var(--line);}
+.quiz-q:last-of-type{border-bottom:none;}
+.q-text{font-family:Arial,Helvetica,sans-serif;font-weight:700;font-size:15.5px;margin-bottom:10px;}
+.q-options label{display:block;font-family:Arial,Helvetica,sans-serif;font-size:14.5px;
+  padding:7px 10px;border:1px solid var(--line);border-radius:3px;margin-bottom:6px;cursor:pointer;background:#fafaf6;}
+.q-options label:hover{background:#f0ede0;}
+.q-options input{margin-right:8px;}
+.q-options label.correct{background:#e6f4ea;border-color:#2e7d32;}
+.q-options label.incorrect{background:#fbe9e7;border-color:#c62828;}
+details.q-answer{margin-top:10px;font-family:Arial,Helvetica,sans-serif;font-size:14px;
+  background:var(--boxbg);border-radius:3px;padding:10px 14px;}
+details.q-answer summary{cursor:pointer;font-weight:700;color:var(--red);}
+details.q-answer p{margin:8px 0 0;font-size:14px;}
+.discussion{font-family:Arial,Helvetica,sans-serif;}
+.discussion ol{padding-left:22px;}
+.discussion li{margin-bottom:12px;font-size:15.5px;}
+.footer-credit{font-family:Arial,Helvetica,sans-serif;font-size:12px;color:var(--gray);
+  text-align:center;margin-top:50px;padding-top:20px;border-top:1px solid var(--line);}
+.steps{counter-reset:step;list-style:none;margin:0;padding:0;font-family:Arial,Helvetica,sans-serif;}
+.steps li{position:relative;padding:2px 0 22px 50px;margin-bottom:6px;border-left:2px solid var(--line);margin-left:16px;}
+.steps li:last-child{border-left:2px solid transparent;padding-bottom:2px;}
+.steps li:before{counter-increment:step;content:counter(step);position:absolute;left:-17px;top:0;
+  width:34px;height:34px;border-radius:50%;background:var(--navy);color:#fff;display:flex;
+  align-items:center;justify-content:center;font-weight:700;font-size:15px;}
+.steps h4{margin:0 0 6px;font-size:15.5px;color:var(--navy);}
+.steps p{margin:0 0 6px;font-size:14.5px;color:#2b2b2b;font-family:Georgia,serif;}
+.steps .checkpoint{font-size:12.5px;color:var(--red);font-style:italic;margin-top:4px;}
+.factsheet{display:grid;grid-template-columns:1fr 1fr;gap:2px;background:var(--line);
+  border:1px solid var(--line);margin:26px 0;font-family:Arial,Helvetica,sans-serif;}
+.factsheet .fs-item{background:#fff;padding:14px 16px;}
+.factsheet .fs-label{font-size:11px;text-transform:uppercase;letter-spacing:.5px;color:var(--red);font-weight:700;margin-bottom:4px;}
+.factsheet .fs-val{font-size:14px;color:#222;line-height:1.4;}
+.challenge{background:#10151C;color:#fff;padding:28px 26px;margin:30px 0;border-radius:4px;}
+.challenge h4{font-family:Arial,Helvetica,sans-serif;text-transform:uppercase;letter-spacing:1px;
+  font-size:13px;color:#E8B84B;margin:0 0 12px;font-weight:700;}
+.challenge p{color:#e2e5e8;}
+.challenge ul{padding-left:20px;}
+.challenge li{margin-bottom:8px;font-size:15px;color:#e2e5e8;}
+.challenge .deliverable{font-family:Arial,Helvetica,sans-serif;font-size:13px;color:#9aa0a6;margin-top:14px;border-top:1px solid #333c47;padding-top:12px;}
+@media print{
+  body{font-size:12.5pt;}
+  .hero{background:var(--navy)!important;-webkit-print-color-adjust:exact;print-color-adjust:exact;}
+  th{background:var(--navy)!important;-webkit-print-color-adjust:exact;print-color-adjust:exact;}
+  .stat .num{color:var(--red)!important;-webkit-print-color-adjust:exact;print-color-adjust:exact;}
+  .box{-webkit-print-color-adjust:exact;print-color-adjust:exact;}
+}
+</style>
+</head>
+<body>
+<div class="hero"><div class="hero-inner">
+  <p class="kicker">TÉCNICAS AVANZADAS DE BI · MATERIAL COMPLEMENTARIO — UNIDAD 1</p>
+  <h1>Web scraping: la mina de datos que ningún portal regala</h1>
+  <p class="deck">Detrás de casi todo índice de precios de vivienda que no proviene de un registro público, hay un script que visitó miles de páginas y extrajo lo que necesitaba. Panorama ejecutivo, técnicas, marco legal, empresas del sector y una guía paso a paso para hacer scraping inmobiliario de forma profesional y defendible.</p>
+  <div class="meta"><span><b>Material complementario · Web scraping en BI</b></span>
+<span>Business Intelligence para la Gestión Inmobiliaria</span>
+<span>Tiempo de lectura: 24–28 min</span>
+<span>Incluye reto aplicado</span></div>
+</div></div>
+<div class="wrap">
+  <div class="stats-bar"><div class="stat"><span class="num">2022</span><span class="lbl">el Noveno Circuito de EE.UU. reafirma: scrapear datos públicos no viola la CFAA</span></div><div class="stat"><span class="num">98.44%</span><span class="lbl">tasa de éxito de la plataforma líder de scraping en benchmark independiente 2026</span></div><div class="stat"><span class="num">0</span><span class="lbl">APIs oficiales de portales inmobiliarios peruanos — el dato vive en el HTML</span></div></div>
+  <article>
+  
+<p>Vuelva a la primera lectura de esta unidad: el Banco Central de Reserva del Perú construye su indicador oficial de precios de vivienda a partir de precios listados en Urbania. Nadie en el BCRP inicia sesión en un panel de administrador de Urbania para obtener esos datos: alguien —un analista, un script, un proceso automatizado— visita las páginas públicas del portal, extrae los precios y las características de cada aviso, y los estructura en una base de datos. Eso es <em>web scraping</em>: la extracción automatizada de información publicada en sitios web, convertida en la infraestructura de datos de facto de buena parte de la analítica inmobiliaria mundial.</p>
+
+<p>Esta lectura complementaria trata el scraping como lo que es en la práctica del Business Intelligence: una técnica madura, ampliamente utilizada por bancos centrales, fondos de inversión y proptechs, con un marco legal razonablemente claro cuando se practica con criterio, y con riesgos reales cuando se practica sin él. El objetivo es que el estudiante entienda cuándo recurrir a ella, cómo hacerlo de forma defendible, y cuándo es preferible pagar por una API o un proveedor especializado.</p>
+
+<h2>Panorama ejecutivo</h2>
+<p>El scraping ocupa, en la arquitectura de datos de una organización de BI, el lugar de última instancia: se usa cuando la información que se necesita existe, es pública, pero nadie la expone mediante una interfaz de programación (API) diseñada para ese fin. En el mercado inmobiliario latinoamericano, esa es la norma más que la excepción: ni Urbania, ni Properati, ni Adondevivir ofrecen una API pública de precios de mercado equivalente a lo que Zillow ofrece —con restricciones— en Estados Unidos. El analista de BI que necesita esos datos para un dashboard, un modelo predictivo o un tablero de inteligencia comercial tiene, en la práctica, tres caminos: negociar un acceso o convenio de datos directo con el portal, contratar a un proveedor especializado en extracción de datos web, o construir su propio pipeline de scraping.</p>
+
+<p>Los tres caminos son legítimos y con frecuencia se combinan. Lo que distingue a un equipo de BI maduro de uno improvisado no es si usa scraping, sino si lo hace dentro de un marco de gobernanza claro: qué se extrae, con qué frecuencia, respetando qué límites técnicos y legales, y con qué nivel de trazabilidad sobre el origen del dato —un punto que ya se discutió en la Unidad 1 al hablar de gobierno de datos.</p>
+
+<h2>Ventajas y limitaciones</h2>
+<table>
+<tr><th>Ventajas</th><th>Limitaciones</th></tr>
+<tr><td>Acceso a datos de mercado que no existen en ninguna fuente oficial o de pago (precios listados, características de oferta, velocidad de rotación de anuncios)</td><td>Fragilidad estructural: un cambio en el HTML del sitio objetivo puede romper el scraper sin previo aviso</td></tr>
+<tr><td>Costo marginal bajo frente a licenciar datos de un proveedor comercial, especialmente a pequeña escala</td><td>Zona gris legal y contractual si se ignoran los términos de servicio del sitio o se accede tras un muro de autenticación</td></tr>
+<tr><td>Control total sobre la frecuencia, el alcance y la estructura de los datos extraídos</td><td>Carga de mantenimiento continuo: monitoreo, manejo de bloqueos, rotación de IPs, resolución de CAPTCHAs</td></tr>
+<tr><td>Permite construir series históricas propias cuando el proveedor de origen no las ofrece retroactivamente</td><td>Riesgo reputacional si el volumen o la frecuencia de solicitudes degrada el servicio del sitio objetivo</td></tr>
+<tr><td>Es, en la práctica, el método que ya validan instituciones como el propio BCRP para construir estadística de mercado</td><td>Los datos obtenidos son precios <em>listados</em>, no transaccionales — requieren la misma cautela interpretativa discutida en la Lectura 1</td></tr>
+</table>
+
+<h2>Técnicas y arquitecturas de extracción</h2>
+<p>No existe una única forma de "hacer scraping"; existe un espectro de técnicas que se elige según la complejidad del sitio objetivo, el volumen de datos requerido y el presupuesto disponible.</p>
+
+<h3>Extracción de HTML estático</h3>
+<p>La técnica más simple: el servidor devuelve una página HTML completa en la primera solicitud, y basta con descargar ese HTML y localizar los datos dentro de su estructura de etiquetas. Es rápida, económica en recursos de cómputo y adecuada para portales que no dependen de JavaScript para renderizar el contenido relevante.</p>
+
+<h3>Renderizado dinámico (navegadores sin interfaz)</h3>
+<p>La mayoría de los portales inmobiliarios modernos cargan sus listados mediante JavaScript después de la carga inicial de la página —una arquitectura pensada para la experiencia de usuario, no para el scraping—. En estos casos, el HTML estático no contiene los datos: es necesario usar un navegador automatizado ("headless") que ejecute el JavaScript de la página tal como lo haría un usuario real, y solo entonces extraer los datos ya renderizados. Esta técnica es más lenta y consume más recursos, pero es indispensable frente a sitios de arquitectura moderna.</p>
+
+<h3>APIs no documentadas (endpoints internos)</h3>
+<p>Muchos portales cargan sus propios datos internamente mediante llamadas a una API que no está pensada para uso público, pero que es técnicamente accesible al inspeccionar el tráfico de red del sitio. Consultar directamente esos endpoints —cuando efectivamente sirven datos públicos y no requieren autenticación— suele ser más eficiente y estable que renderizar la página completa, aunque conlleva un riesgo mayor de romperse sin aviso si el portal modifica su arquitectura interna.</p>
+
+<h3>Extracción visual / sin código</h3>
+<p>Plataformas de "point and click" permiten a un usuario sin conocimientos de programación seleccionar visualmente los elementos de una página que desea extraer, y la herramienta genera el proceso de extracción automáticamente. Es la vía de entrada más accesible para un analista de negocio, a costa de menor flexibilidad frente a sitios complejos.</p>
+
+<h3>Feeds estructurados (sitemaps, RSS, JSON-LD)</h3>
+<p>Antes de construir cualquier extractor a medida, vale la pena verificar si el sitio expone sus propios datos estructurados: muchos portales incluyen metadatos en formato JSON-LD (pensados para buscadores) que ya contienen precio, ubicación y características de cada propiedad en un formato limpio, sin necesidad de interpretar el HTML visual.</p>
+
+<div class="chart-wrap">
+<div class="chart-title">Arquitectura típica de un pipeline de scraping inmobiliario para BI</div>
+<svg viewBox="0 0 720 200" xmlns="http://www.w3.org/2000/svg" style="width:100%;height:auto;">
+  <g font-family="Arial,Helvetica,sans-serif" font-size="12.5">
+    <rect x="10" y="70" width="120" height="60" rx="6" fill="#10151C"/>
+    <text x="70" y="95" text-anchor="middle" fill="#fff" font-weight="700">Descubrimiento</text>
+    <text x="70" y="112" text-anchor="middle" fill="#cfd3d8" font-size="10.5">sitemap / URLs</text>
+
+    <rect x="160" y="70" width="120" height="60" rx="6" fill="#10151C"/>
+    <text x="220" y="95" text-anchor="middle" fill="#fff" font-weight="700">Extracción</text>
+    <text x="220" y="112" text-anchor="middle" fill="#cfd3d8" font-size="10.5">HTTP / headless</text>
+
+    <rect x="310" y="70" width="120" height="60" rx="6" fill="#C0392B"/>
+    <text x="370" y="95" text-anchor="middle" fill="#fff" font-weight="700">Parseo</text>
+    <text x="370" y="112" text-anchor="middle" fill="#f6dcd8" font-size="10.5">selectores / JSON</text>
+
+    <rect x="460" y="70" width="120" height="60" rx="6" fill="#10151C"/>
+    <text x="520" y="95" text-anchor="middle" fill="#fff" font-weight="700">Validación</text>
+    <text x="520" y="112" text-anchor="middle" fill="#cfd3d8" font-size="10.5">dedupe / calidad</text>
+
+    <rect x="610" y="70" width="105" height="60" rx="6" fill="#10151C"/>
+    <text x="662" y="95" text-anchor="middle" fill="#fff" font-weight="700">BI</text>
+    <text x="662" y="112" text-anchor="middle" fill="#cfd3d8" font-size="10.5">dashboard</text>
+
+    <line x1="130" y1="100" x2="158" y2="100" stroke="#333" stroke-width="2" marker-end="url(#arrow)"/>
+    <line x1="280" y1="100" x2="308" y2="100" stroke="#333" stroke-width="2" marker-end="url(#arrow)"/>
+    <line x1="430" y1="100" x2="458" y2="100" stroke="#333" stroke-width="2" marker-end="url(#arrow)"/>
+    <line x1="580" y1="100" x2="608" y2="100" stroke="#333" stroke-width="2" marker-end="url(#arrow)"/>
+    <defs><marker id="arrow" markerWidth="8" markerHeight="8" refX="4" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 z" fill="#333"/></marker></defs>
+
+    <text x="70" y="160" text-anchor="middle" fill="#8a8a8a" font-size="10">robots.txt + rate limit</text>
+    <text x="370" y="160" text-anchor="middle" fill="#8a8a8a" font-size="10">manejo de cambios de DOM</text>
+    <text x="662" y="160" text-anchor="middle" fill="#8a8a8a" font-size="10">gobierno de datos (Unidad 1)</text>
+  </g>
+</svg>
+<div class="chart-src">Elaboración propia. El orden de las etapas es el mismo independientemente de la técnica de extracción elegida.</div>
+</div>
+
+<h2>Ficha técnica de referencia rápida</h2>
+<div class="factsheet">
+<div class="fs-item"><div class="fs-label">¿Es legal por defecto?</div><div class="fs-val">Extraer datos públicos, sin sortear autenticación, es generalmente defendible en EE.UU. y buena parte de Europa (hiQ v. LinkedIn, 2019/2022). No es una autorización universal: siempre depende de los términos del sitio y del tipo de dato.</div></div>
+<div class="fs-item"><div class="fs-label">¿robots.txt es obligatorio?</div><div class="fs-val">No es jurídicamente vinculante en la mayoría de jurisdicciones, pero ignorarlo se usa como evidencia de mala fe en disputas. Se respeta siempre como buena práctica.</div></div>
+<div class="fs-item"><div class="fs-label">¿Y los datos personales?</div><div class="fs-val">Aunque el dato esté público, si identifica a una persona natural (nombre y teléfono de un anunciante, por ejemplo) queda sujeto a la Ley N.º 29733 en el Perú y a marcos equivalentes (GDPR) en otras jurisdicciones.</div></div>
+<div class="fs-item"><div class="fs-label">Frecuencia recomendada</div><div class="fs-val">No existe un número universal: la buena práctica es imitar el ritmo de un usuario humano, distribuir la carga en el tiempo y nunca exceder la capacidad razonable del servidor objetivo.</div></div>
+<div class="fs-item"><div class="fs-label">¿Necesito proxies?</div><div class="fs-val">Solo si el volumen de solicitudes es alto o el sitio bloquea por IP. Para un proyecto académico o de bajo volumen, rara vez es necesario ni recomendable empezar por ahí.</div></div>
+<div class="fs-item"><div class="fs-label">Vida útil típica de un scraper</div><div class="fs-val">Semanas a pocos meses antes de que un cambio de diseño del sitio objetivo rompa los selectores — de ahí la importancia de monitoreo y alertas automáticas.</div></div>
+</div>
+
+<h2>Marco legal y ético</h2>
+<p>El precedente más citado en la práctica profesional es <em>hiQ Labs v. LinkedIn</em>, que recorrió las cortes estadounidenses entre 2017 y 2022. El Noveno Circuito de Apelaciones sostuvo, en una decisión reafirmada en abril de 2022, que extraer datos públicamente accesibles no constituye acceso "no autorizado" bajo la Ley de Fraude y Abuso Informático (CFAA) —el estatuto que durante años las plataformas usaron para amenazar legalmente a quienes las scrapeaban—. La lección completa del caso, sin embargo, es más matizada: hiQ ganó la batalla de la CFAA, pero perdió la guerra contractual, porque sí había aceptado los términos de uso de LinkedIn al crear una cuenta, y el caso terminó en un fallo que reconoció el incumplimiento de ese contrato.</p>
+
+<p>Un caso más reciente perfila mejor la línea divisoria: en <em>Meta v. Bright Data</em> (enero de 2024), la corte no encontró responsabilidad de Bright Data por scrapear páginas públicas de Facebook e Instagram sin haber iniciado sesión, precisamente porque los términos de la plataforma rigen a los titulares de cuenta, no a un visitante anónimo. La regla que emerge de ambos casos es consistente: <strong>scrapear páginas públicas sin sortear ningún control de acceso es defendible; hacerlo tras iniciar sesión y aceptar términos que lo prohíben, no lo es</strong>.</p>
+
+<blockquote>"El scraping público no es pirateo informático, pero los contratos que uno acepta sí son exigibles."<cite>— Síntesis del precedente hiQ Labs v. LinkedIn, aplicable como principio general (no como asesoría legal para una jurisdicción específica)</cite></blockquote>
+
+<p>Para el contexto peruano, tres capas normativas conviven: primero, el principio general —consistente con la jurisprudencia estadounidense y europea— de que el dato público, en sí mismo, no está blindado por la sola publicación en un sitio web; segundo, la Ley N.º 29733 de Protección de Datos Personales, que sí protege cualquier dato que identifique a una persona natural, esté o no público, y que exige una base legal para su tratamiento; y tercero, los propios términos de servicio de cada portal, cuya infracción puede dar lugar a un reclamo contractual —típicamente el cierre de acceso o una orden de cese— incluso si no hay infracción penal de por medio. Ninguna de estas capas convierte al scraping en ilegal por definición: lo que exige es diseñarlo con las mismas preguntas que ya se plantearon en la Unidad 1 sobre gobierno de datos.</p>
+
+<h2>Empresas y plataformas que ofrecen scraping como servicio</h2>
+<p>Cuando construir y mantener un scraper propio deja de ser eficiente —por volumen, por la sofisticación anti-bot del sitio objetivo, o simplemente por falta de capacidad técnica interna—, el mercado ofrece un ecosistema maduro de proveedores especializados.</p>
+<table>
+<tr><th>Proveedor</th><th>Modelo</th><th>Mejor para</th></tr>
+<tr><td>Bright Data</td><td>Red de proxies + APIs de extracción, cobro por volumen/registro</td><td>Operaciones de gran escala con equipos técnicos dedicados; la mayor tasa de éxito reportada en benchmarks independientes (2026)</td></tr>
+<tr><td>Apify</td><td>Plataforma en la nube con miles de "Actors" (scrapers preconstruidos) y SDK propio (Crawlee)</td><td>Equipos de datos que combinan scraping con transformación y orquestación de pipelines</td></tr>
+<tr><td>Zyte (antes Scrapy Cloud)</td><td>API de extracción con IA para desbloqueo y estructuración automática</td><td>Equipos que ya usan el framework abierto Scrapy y buscan escalar sin gestionar infraestructura</td></tr>
+<tr><td>Octoparse / ParseHub</td><td>Herramienta visual "point and click", sin código</td><td>Analistas de negocio sin equipo de desarrollo, proyectos de bajo-mediano volumen</td></tr>
+<tr><td>Diffbot</td><td>API de extracción estructurada basada en visión por computadora y NLP</td><td>Estructurar automáticamente páginas muy heterogéneas sin mantener selectores manuales</td></tr>
+<tr><td>ScraperAPI / ScrapingBee</td><td>API ligera de renderizado y desbloqueo alrededor del propio código del cliente</td><td>Desarrolladores que ya tienen su lógica de extracción y solo necesitan resolver bloqueos e IPs</td></tr>
+<tr><td>ScrapeHero</td><td>Servicio administrado ("hazlo por mí"): entrega de datos limpios, sin gestión de infraestructura</td><td>Organizaciones que prefieren externalizar por completo la operación técnica</td></tr>
+</table>
+<p style="font-size:14px;color:#6b6b6b;font-family:Arial,Helvetica,sans-serif;">Los rangos de precio de estas plataformas van, orientativamente, desde planes gratuitos o de bajo costo (Apify, Firecrawl, ScraperAPI, desde aproximadamente US$0–50 al mes) hasta contratos empresariales de US$1,000 o más al mes en Bright Data u Octoparse Enterprise, dependiendo del volumen y la sofisticación del sitio objetivo. Verificar siempre la tarifa vigente antes de presupuestar.</p>
+
+<h2>APIs y recursos de datos inmobiliarios</h2>
+<p>Antes de scrapear, la primera pregunta de cualquier arquitecto de datos responsable debería ser: ¿existe ya una API oficial para esto? En el mercado estadounidense, la respuesta suele ser afirmativa, aunque con restricciones de acceso.</p>
+<table>
+<tr><th>Fuente</th><th>Cobertura</th><th>Naturaleza</th></tr>
+<tr><td>ATTOM Data API</td><td>~160 millones de propiedades en EE.UU.: registros, tasaciones (AVM), hipotecas, ejecuciones</td><td>API comercial, acceso por contrato/cotización</td></tr>
+<tr><td>Zillow API (acceso restringido)</td><td>Valuaciones (Zestimate) y datos de listado en EE.UU.</td><td>Acceso mayormente limitado a socios aprobados desde el cierre de endpoints antiguos</td></tr>
+<tr><td>Datafiniti Property Data API</td><td>Propiedades residenciales, comerciales e industriales, EE.UU.</td><td>API comercial de suscripción</td></tr>
+<tr><td>Reonomy</td><td>Inteligencia de propiedad e identificación de propietarios, foco comercial</td><td>API/plataforma comercial de nivel empresarial</td></tr>
+<tr><td>RentCast (antes RealtyMole)</td><td>Estimaciones de renta y valor, EE.UU.</td><td>API comercial con plan de entrada accesible</td></tr>
+<tr><td>BCRP / INEI (Perú)</td><td>Índices de precios de vivienda, estadística de construcción</td><td>Series estadísticas públicas, sin API de datos crudos por propiedad (ver Lectura 1)</td></tr>
+<tr><td>Urbania / Properati / Adondevivir (Perú)</td><td>Listados de oferta activa, Lima y ciudades principales</td><td>Sin API pública documentada — el dato solo es accesible mediante scraping responsable o convenio directo</td></tr>
+</table>
+<p>La fila peruana es la más relevante para este curso: a diferencia de Estados Unidos, donde coexisten scraping y APIs comerciales, en el mercado local el scraping no es una alternativa entre varias — es, hoy, prácticamente la única vía de acceso sistemático a datos de oferta a nivel de anuncio individual, salvo que se negocie un convenio directo con el portal, como en la práctica hace el propio BCRP.</p>
+
+<h2>Semblanza: una breve historia del scraping inmobiliario</h2>
+<p>El scraping inmobiliario no nació como una técnica de analítica de negocio: nació como un problema de agregación. A mediados de la década de 2000, cuando los portales de bienes raíces empezaron a multiplicarse en internet, cada uno mantenía su propio catálogo aislado, sin intención alguna de compartir datos con sus competidores. Empresas de "metabúsqueda" inmobiliaria resolvieron ese problema de la única forma disponible: visitando sistemáticamente cada portal y consolidando los listados en un buscador único para el usuario final.</p>
+
+<p>Zillow, fundado en 2006, llevó esa lógica un paso más allá: en lugar de solo agregar listados, combinó datos scrapeados y registros públicos de propiedad con un modelo estadístico propio —el Zestimate— para estimar el valor de cualquier vivienda, la tuviera o no en venta. La compañía construyó, en esencia, la primera gran capa analítica del sector sobre una base de datos que ella misma no generaba, sino que extraía y enriquecía. Dos décadas después, ese patrón se repite en el Perú a menor escala: el BCRP no genera transacciones inmobiliarias, pero construye su índice oficial sobre datos que Urbania publica con otro propósito —conectar compradores con vendedores, no alimentar la política monetaria—.</p>
+
+<p>La siguiente etapa de esa historia ya está en curso. La irrupción de la inteligencia artificial generativa introduce una capa adicional: modelos capaces de leer una página web, entender su estructura sin selectores predefinidos, y extraer la información relevante incluso cuando el diseño del sitio cambia. Herramientas como Diffbot ya ofrecen extracción "sin selectores" basada en comprensión del contenido, y es razonable anticipar que buena parte del mantenimiento manual de scrapers —hoy la mayor fuente de fragilidad de la técnica— se automatice de forma creciente en los próximos años.</p>
+
+<h2>Paso a paso: cómo construir un pipeline de scraping inmobiliario responsable</h2>
+<ol class="steps">
+<li><h4>Definir la pregunta de negocio y el alcance exacto del dato</h4>
+<p>Antes de escribir una sola línea de código, precise qué decisión de negocio informará este dato: ¿un KPI de absorción por distrito? ¿un modelo predictivo de precio? El alcance —qué distritos, qué tipo de propiedad, con qué frecuencia— determina todo el diseño posterior.</p>
+<p class="checkpoint">Checkpoint ético: si el dato incluye información de contacto de personas naturales, revise la Ley N.º 29733 antes de continuar.</p></li>
+<li><h4>Verificar si existe una alternativa a scrapear</h4>
+<p>Revise si el portal objetivo ofrece una API oficial, un convenio de datos para fines académicos o de investigación, o un feed estructurado (sitemap XML, JSON-LD). El BCRP, antes de scrapear, muy probablemente evaluó y descartó estas alternativas para Urbania.</p></li>
+<li><h4>Leer el archivo robots.txt y los términos de servicio</h4>
+<p>El archivo robots.txt (ubicado en la raíz del dominio, p. ej. sitio.com/robots.txt) declara qué rutas el operador del sitio prefiere que no sean rastreadas por bots. Revíselo junto con los términos de servicio antes de decidir el alcance técnico del scraper.</p>
+<p class="checkpoint">Checkpoint legal: si el sitio requiere inicio de sesión para ver los datos que necesita, deténgase aquí y evalúe una vía de acceso autorizada.</p></li>
+<li><h4>Elegir la técnica de extracción adecuada</h4>
+<p>Inspeccione el sitio objetivo (herramientas de desarrollador del navegador) para determinar si el contenido es HTML estático, se renderiza vía JavaScript, o se sirve mediante un endpoint interno identificable. Esa inspección decide si necesita un cliente HTTP simple o un navegador automatizado.</p></li>
+<li><h4>Construir el extractor con manejo de errores desde el diseño</h4>
+<p>Todo scraper de producción debe anticipar fallas: páginas que no cargan, estructuras que cambian, respuestas vacías. Diseñe el extractor para registrar errores sin detener todo el proceso, y para poder reanudar donde se quedó.</p></li>
+<li><h4>Aplicar límites de frecuencia (rate limiting) desde el primer día</h4>
+<p>Espacie las solicitudes de forma deliberada —nunca dispare cientos de solicitudes simultáneas— e incluya una identificación honesta de su proceso (user-agent) en cada solicitud. El objetivo es que su actividad sea indistinguible, en su impacto sobre el servidor, de la de un conjunto de usuarios humanos normales.</p></li>
+<li><h4>Validar, limpiar y deduplicar antes de almacenar</h4>
+<p>Un mismo anuncio puede aparecer varias veces con pequeñas variaciones de precio o texto. Aplique reglas de deduplicación y validación de rangos (un precio de S/ 0 o de S/ 900 millones por un departamento es, casi con certeza, un error de extracción) antes de que el dato llegue a cualquier tablero.</p></li>
+<li><h4>Documentar la procedencia del dato (linaje)</h4>
+<p>Registre, para cada registro extraído, la fecha de extracción, la URL de origen y la versión del extractor usada. Esta trazabilidad es la aplicación directa del principio de gobierno de datos de la Unidad 1: nadie debería usar un dato en un dashboard ejecutivo sin poder responder de dónde salió.</p></li>
+<li><h4>Programar el monitoreo, no solo la ejecución</h4>
+<p>Configure alertas que avisen cuando el volumen de datos extraídos caiga abruptamente (señal típica de que el sitio cambió su estructura) o cuando la tasa de errores suba de forma anómala. Un scraper sin monitoreo es un scraper que fallará en silencio durante semanas antes de que alguien lo note.</p></li>
+<li><h4>Revisar el marco legal y ético de forma periódica, no solo al inicio</h4>
+<p>Los términos de servicio de un portal, y la jurisprudencia aplicable, pueden cambiar. Una revisión que fue válida hace un año no es una autorización permanente.</p></li>
+</ol>
+
+<div class="challenge">
+<h4>Reto aplicado — Diseño de un pipeline de scraping inmobiliario</h4>
+<p>En equipos de 2 a 3 personas, diseñen (sin necesidad de escribir código funcional) la arquitectura completa de un pipeline de scraping para responder la siguiente pregunta de negocio: <strong>"¿Cómo cambió, semana a semana durante el último trimestre, el precio por m² ofertado en tres distritos de Lima Metropolitana, y qué tan rápido rotan los anuncios en cada uno?"</strong></p>
+<p>El entregable debe incluir:</p>
+<ul>
+<li>La fuente (o fuentes) de datos elegidas y la justificación de por qué el scraping es la vía adecuada frente a alternativas (Paso 2 de la guía).</li>
+<li>El resultado de una revisión de robots.txt y términos de servicio simulada: ¿qué límites impondrían a su diseño?</li>
+<li>La técnica de extracción elegida (HTML estático, renderizado dinámico, endpoint interno) y su justificación.</li>
+<li>La frecuencia de extracción propuesta y su argumento de proporcionalidad frente al servidor objetivo.</li>
+<li>El esquema de los datos que almacenarían (qué campos, con qué granularidad) y las reglas de validación/deduplicación que aplicarían.</li>
+<li>El dashboard o KPI (conectando con las Unidades 2 y 3) que consumiría finalmente estos datos.</li>
+</ul>
+<p class="deliverable">Formato de entrega: documento o diagrama de una a dos páginas. Se evaluará el rigor del razonamiento legal/ético (Paso 3 y 10) tanto como la solidez técnica de la arquitectura propuesta.</p>
+</div>
+
+<div class="box">
+<h4>Términos clave</h4>
+<dl class="glossary">
+<dt>robots.txt</dt><dd>Archivo estándar en la raíz de un dominio que declara qué rutas del sitio sus operadores prefieren que no sean rastreadas por robots automatizados; orientativo, no una barrera técnica ni, en la mayoría de jurisdicciones, legalmente vinculante por sí solo.</dd>
+<dt>User-agent</dt><dd>Cadena de identificación que un cliente (navegador o script) envía en cada solicitud web, indicando qué software realiza la petición.</dd>
+<dt>Headless browser (navegador sin interfaz)</dt><dd>Navegador web que se ejecuta sin interfaz gráfica, controlado por código, usado para renderizar páginas que dependen de JavaScript antes de extraer su contenido.</dd>
+<dt>Rate limiting</dt><dd>Práctica de limitar deliberadamente la frecuencia de solicitudes a un servidor, para no degradar su desempeño ni parecer un ataque automatizado.</dd>
+<dt>Linaje de datos (data lineage)</dt><dd>Registro trazable del origen, la fecha y el proceso mediante el cual un dato llegó a su forma actual, esencial para el gobierno de datos.</dd>
+</dl>
+</div>
+
+  </article>
+  <hr class="sep">
+  
+<div class="box resources">
+<h4>Para profundizar — fuentes, jurisprudencia y recursos</h4>
+<ul>
+<li>hiQ Labs, Inc. v. LinkedIn Corp. — Noveno Circuito de Apelaciones de EE.UU. (2019, reafirmado 2022)</li>
+<li>Meta Platforms, Inc. v. Bright Data Ltd. — fallo de enero de 2024 sobre scraping de páginas públicas sin autenticación</li>
+<li>Ley N.º 29733, Ley de Protección de Datos Personales del Perú, y su Reglamento</li>
+<li>Documentación de robots.txt — estándar de exclusión de robots (Robots Exclusion Protocol)</li>
+<li>Apify, Bright Data, Zyte, Octoparse, Diffbot, ScraperAPI, ScrapeHero — documentación y páginas oficiales de producto</li>
+<li>ATTOM Data Solutions, Datafiniti, Reonomy, RentCast — documentación oficial de APIs inmobiliarias</li>
+<li>BCRP — Notas de Estudios sobre el Indicador de Precios de Venta y Alquiler de Departamentos (metodología basada en datos de Urbania)</li>
+</ul>
+</div>
+
+  <hr class="sep">
+  <div class="box discussion">
+  <h4>Guía de discusión (sesión síncrona)</h4>
+  <ol>
+<li>En su organización (o en un caso que conozca), ¿qué dato relevante para el negocio existe públicamente en la web pero no está disponible mediante ninguna API oficial?</li>
+<li>¿Qué opina de que el propio Banco Central de Reserva del Perú construya un indicador oficial a partir de datos scrapeados de un portal privado? ¿Cambia su respuesta si el que scrapea es una empresa privada con fines comerciales?</li>
+<li>De los pasos de la guía, ¿cuál le parece que se omite con más frecuencia en la práctica real de los equipos de datos, y qué riesgo concreto genera esa omisión?</li>
+<li>¿En qué escenario recomendaría contratar un proveedor especializado (Bright Data, Apify, ScrapeHero) en lugar de construir un scraper propio, para una organización inmobiliaria peruana mediana?</li>
+</ol>
+  </div>
+  <p class="footer-credit">Maestría en Inversiones y Finanzas Inmobiliarias · Escuela de Posgrado, Universidad Continental<br>
+  Business Intelligence para la Gestión Inmobiliaria — Dr. Leonardo Gonzales Tejeda</p>
+</div>
+<script>
+document.querySelectorAll('.quiz-q').forEach(function(q){
+  var opts = q.querySelectorAll('.q-options input');
+  opts.forEach(function(o){
+    o.addEventListener('change', function(){
+      q.querySelectorAll('.q-options label').forEach(function(l){l.classList.remove('correct','incorrect');});
+      opts.forEach(function(oo){
+        var lbl = oo.closest('label');
+        if(oo.checked){
+          lbl.classList.add(oo.dataset.correct === '1' ? 'correct' : 'incorrect');
+        }
+      });
+    });
+  });
+});
+</script>
+</body>
+</html>
